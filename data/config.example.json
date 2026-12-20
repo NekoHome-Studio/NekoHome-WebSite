@@ -1,7 +1,7 @@
 {
   "studioName": "NekoHome",
-  "brandName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "height": 32 },
-  "footerName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "height": 32 },
+  "brandName": { "image": "assets/wordmarks/hearth-tail.svg", "alt": "NekoHome", "width": 136, "height": 28 },
+  "footerName": { "image": "assets/wordmarks/hearth-tail.svg", "alt": "NekoHome", "width": 184, "height": 38 },
   "slogan": "把灵感，做成作品",
   "heroTags": "独立 · 开源 · 创造",
   "hero": {
@@ -23,43 +23,43 @@
     "wheelMultiplier": 1,
     "anchorDuration": 1.15
   },
-  "qqGroup": "123456789",
-  "qqJoinUrl": "https://qm.qq.com/q/xxxxxxxxxx",
-  "icp": "京ICP备0000000000号-1",
+  "socialLinks": [
+    { "label": "GitHub 组织主页", "url": "https://github.com/NekoHome-Studio" }
+  ],
+  "qqGroup": "",
+  "qqJoinUrl": "",
+  "icp": "",
   "about": {
     "title": "关于我们",
     "paragraphs": [
-      "第一段：工作室什么时候成立、是做什么的、相信什么样的做事方式。",
-      "第二段：团队做哪些方向的作品、希望访客怎么参与进来。"
+      "NekoHome 是一个开源工作室。我们从日常使用中遇到的小问题出发，设计界面，编写代码，做出自己也愿意每天使用的工具。",
+      "我们在 GitHub 上公开项目的源代码。你可以查看每个版本的变化，告诉我们哪些地方还不够顺手，或直接提交改进。"
     ],
-    "tags": [
-      "开源开发",
-      "Web 应用",
-      "桌面软件",
-      "移动应用",
-      "界面设计"
-    ]
+    "tags": ["开源开发", "Web 应用", "界面设计"]
+  },
+  "products": {
+    "title": "开源作品",
+    "description": "在 GitHub 查看源代码和更新记录，或前往项目主页试用。"
   },
   "join": {
-    "title": "加入我们",
-    "description": "一句话说明欢迎哪些人、加入之后可以一起做什么。",
+    "title": "参与项目",
+    "description": "无论是否会写代码，都可以从感兴趣的项目开始。",
     "cards": [
       {
-        "title": "即时交流",
-        "text": "灌水摸鱼、答疑互助，群里随时聊"
+        "title": "反馈问题",
+        "text": "在项目的 Issues 中写下使用环境、操作步骤和预期结果，帮助我们复现问题。"
       },
       {
-        "title": "参与开发",
-        "text": "提 PR、报 Bug，一起打磨作品"
+        "title": "完善文档",
+        "text": "补充安装步骤、示例或常见问题，让下一位使用者少走弯路。"
       },
       {
-        "title": "围观学习",
-        "text": "潜水围观也不错，先混个脸熟"
+        "title": "贡献代码",
+        "text": "挑选一个待解决的问题，和维护者讨论方案后，提交 Pull Request。"
       }
     ],
     "qqLabel": "QQ 群号",
     "copyButton": "复制群号",
-    "joinButton": "一键加入群聊",
-    "qqTip": "点击复制群号，或一键跳转 QQ 加群"
+    "joinButton": "加入 QQ 群"
   }
 }

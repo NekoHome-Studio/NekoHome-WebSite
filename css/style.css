@@ -88,6 +88,22 @@ html {
 }
 html.native-scroll { scroll-behavior: smooth; }
 
+.skip-link {
+  position: fixed;
+  z-index: 101;
+  top: 12px;
+  left: 12px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--card);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+main a, main button, footer a { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+main:focus-visible, section:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.reveal:focus-within, .scroll-hint:focus-visible { opacity: 1 !important; transition: none; animation: none; }
+
 body {
   font-family: var(--font);
   background: transparent;
@@ -162,20 +178,6 @@ a:focus-visible, button:focus-visible {
   mask-image: radial-gradient(ellipse 70% 62% at 32% 45%, black 20%, transparent 80%);
   transition: opacity .5s ease;
 }
-
-/* 动态网格画布：JS 增强就绪前隐藏，静态 ::after 网格始终兜底；
-   .hero.grid-live 时画布接管、静态网格移除（两者首帧画面一致，无闪烁） */
-.hero-grid-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  display: none;
-  pointer-events: none;
-}
-.hero.grid-live .hero-grid-canvas { display: block; }
-.hero.grid-live::after { content: none; }
 
 /* ---------- 顶栏 ---------- */
 .topbar {
@@ -415,6 +417,8 @@ a:focus-visible, button:focus-visible {
 .repo-grid { margin-top: 40px; }
 
 .repo-card {
+  position: relative;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -431,7 +435,19 @@ a:focus-visible, button:focus-visible {
   border-color: var(--accent);
 }
 
-.repo-head { display: flex; align-items: center; gap: 10px; }
+.repo-card:focus-within { border-color: var(--accent); }
+.repo-head { display: flex; align-items: center; gap: 10px; margin: 0; line-height: 1.5; }
+/* 保留整卡进入 GitHub 的体验，项目主页是独立链接。 */
+.repo-name::after { content: ""; position: absolute; inset: 0; }
+.repo-name:hover, .repo-link:hover { color: var(--accent-strong); text-decoration: underline; }
+.repo-meta, .repo-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.repo-topics { color: var(--accent-strong); }
 .repo-book { color: var(--accent); flex: none; }
 .repo-name {
   font-weight: 700;
@@ -450,15 +466,15 @@ a:focus-visible, button:focus-visible {
 }
 .repo-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
   font-size: 13px;
   color: var(--muted);
 }
 .repo-stat { display: inline-flex; align-items: center; gap: 6px; }
 .repo-stat svg { width: 15px; height: 15px; }
-.repo-link { margin-left: auto; color: var(--muted); transition: color .3s ease; }
-.repo-card:hover .repo-link { color: var(--accent); }
+.repo-link { position: relative; margin-left: auto; color: var(--accent-strong); }
 
 /* 加载骨架屏 */
 .skeleton { pointer-events: none; }
@@ -487,6 +503,8 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- 第 4 页 · 加入我们（朴素文字条目 + QQ 群区） ---------- */
 .join-grid { margin-top: 36px; }
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.social-links a { max-width: 100%; overflow-wrap: anywhere; }
 
 .join-card { padding: 6px 0 18px; border-top: 1px solid var(--line); }
 .join-card h3 { font-size: 16px; font-weight: 700; margin: 14px 0 4px; }

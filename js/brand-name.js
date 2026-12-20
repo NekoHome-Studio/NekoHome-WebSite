@@ -14,7 +14,7 @@
    配置写法（brandName / footerName 同规则）：
      "brandName": "{name}"                          // 跟随 studioName（省略亦可）
      "brandName": "NekoHome 工作室"                  // 自定义文字，支持 {name} 占位
-     "brandName": { "image": "assets/brand.webp" }  // 位图；可选 alt / height(px)
+     "brandName": { "image": "assets/brand.webp" }  // 位图；可选 alt / height(px)，配合 width 预留比例
      "brandName": { "image": "assets/brand.svg" }   // SVG 自动内联；可选 alt / height(px)
    ============================================================ */
 
@@ -32,7 +32,7 @@
    * @param {*} value           config.json 中 brandName / footerName 的原始值
    * @param {string} studioName 工作室名，用于 {name} 占位与图片 alt 兜底
    * @returns {{kind: "text", text: string} |
-   *           {kind: "image"|"svg", src: string, alt: string, height: number|null}}
+   *           {kind: "image"|"svg", src: string, alt: string, height: number|null, width?: number}}
    */
   function resolveBrandName(value, studioName) {
     const name = typeof studioName === "string" ? studioName : "";
@@ -45,7 +45,7 @@
       return asText(value.split("{name}").join(name));
     }
 
-    // 图片模式：{ image: "...", alt?: "...", height?: 数字 }
+    // 图片模式：{ image: "...", alt?: "...", height?: 数字, width?: 数字 }
     if (typeof value === "object" && !Array.isArray(value)) {
       const image = typeof value.image === "string" ? value.image.trim() : "";
       if (!image) return asText(name);
@@ -53,7 +53,12 @@
       const height = typeof value.height === "number" && Number.isFinite(value.height) && value.height > 0
         ? value.height
         : null;
-      return { kind: isSvgSource(image) ? "svg" : "image", src: image, alt, height };
+      const result = { kind: isSvgSource(image) ? "svg" : "image", src: image, alt, height };
+      // HTML 尺寸属性需要整数；原有 CSS 高度仍允许小数。
+      if (result.kind === "image" && Number.isInteger(height) && Number.isInteger(value.width) && value.width > 0) {
+        result.width = value.width;
+      }
+      return result;
     }
 
     // 其余类型（数字 / 布尔 / 数组等）视为配置错误，安全回退
@@ -101,9 +106,15 @@
 
     if (resolved.kind === "image") {
       const img = document.createElement("img");
-      img.src = resolved.src;
+      img.loading = el.dataset?.nameCfg === "footerName" ? "lazy" : "eager";
+      img.decoding = "async";
       img.alt = resolved.alt;
+      if (resolved.width && resolved.height) {
+        img.setAttribute("width", resolved.width);
+        img.setAttribute("height", resolved.height);
+      }
       if (resolved.height) img.style.height = resolved.height + "px";
+      img.src = resolved.src;
       img.addEventListener("error", () => {
         img.remove();
         el.textContent = resolved.alt || fallbackName || "";

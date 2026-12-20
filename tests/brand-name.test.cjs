@@ -181,6 +181,43 @@ test("renderBrandName: 位图模式清空文字并插入带 alt 的 img", () => 
   });
 });
 
+for (const [nameCfg, loading] of [["brandName", "eager"], ["footerName", "lazy"]]) {
+  test(`renderBrandName: ${nameCfg} 位图使用 ${loading} 加载和异步解码`, () => {
+    withFakeDocument(doc => {
+      const el = doc.createElement("span");
+      el.dataset = { nameCfg };
+      renderBrandName(el, resolveBrandName({ image: "brand.webp" }, "NekoHome"));
+      const img = el.children[0];
+      assert.strictEqual(img.loading, loading);
+      assert.strictEqual(img.decoding, "async");
+    });
+  });
+}
+
+test("renderBrandName: 位图宽高成对预留比例，保留原有高度样式", () => {
+  withFakeDocument(doc => {
+    const el = doc.createElement("span");
+    renderBrandName(el, resolveBrandName({ image: "brand.webp", width: 128, height: 32 }, "NekoHome"));
+    const img = el.children[0];
+    assert.strictEqual(img.getAttribute("width"), "128");
+    assert.strictEqual(img.getAttribute("height"), "32");
+    assert.strictEqual(img.style.height, "32px");
+  });
+});
+
+test("renderBrandName: 位图尺寸缺失或无效时不写宽高属性", () => {
+  withFakeDocument(doc => {
+    for (const [width, height] of [[128], [undefined, 32], [0, 32], ["128", 32], [128, -1], [128, 32.5]]) {
+      const el = doc.createElement("span");
+      renderBrandName(el, resolveBrandName({ image: "brand.webp", width, height }, "NekoHome"));
+      const img = el.children[0];
+      assert.strictEqual(img.getAttribute("width"), null);
+      assert.strictEqual(img.getAttribute("height"), null);
+      if (height === 32.5) assert.strictEqual(img.style.height, "32.5px");
+    }
+  });
+});
+
 test("renderBrandName: 位图无 height 时不写内联高度（交给 CSS）", () => {
   withFakeDocument(doc => {
     const el = doc.createElement("span");

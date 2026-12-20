@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NekoHome</title>
-  <meta name="description" content="NekoHome官方网站" />
+  <title>NekoHome 工作室 · 开源项目与参与指南</title>
+  <meta name="description" content="了解 NekoHome 工作室的开源项目，查看源代码、技术栈与最近更新，参与问题反馈、文档完善和代码贡献。" />
+  <meta name="author" content="NekoHome" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="./" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NekoHome 工作室 · 开源项目与参与指南" />
+  <meta name="twitter:description" content="浏览工作室的开源项目和最近更新，了解如何反馈问题、完善文档或贡献代码。" />
   <meta name="theme-color" content="#191a1c" />
-  <!-- 尽早设置主题，避免深浅色闪烁 -->
+  <!-- 尽早设置主题；禁用本地存储时仍可跟随系统 -->
   <script>
     (function () {
-      var t = localStorage.getItem('neko-theme');
+      var t;
+      try { t = localStorage.getItem('neko-theme'); } catch { /* 忽略 */ }
       if (t !== 'light' && t !== 'dark') {
         t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
@@ -17,20 +24,17 @@
     })();
   </script>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <!-- 首页主标题字体：本地 Manrope 600（latin 子集，SIL OFL 1.1） -->
   <link rel="preload" href="assets/fonts/manrope-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-
-  <!-- 固定背景层：始终位于最底部，滚动时被各页面遮住 -->
+  <a class="skip-link" href="#main">跳至正文</a>
   <div class="bg-layer" aria-hidden="true"></div>
 
-  <!-- 顶栏：左 logo，右主题切换 + 三个导航标题 -->
   <header class="topbar" id="topbar">
-    <a class="brand" href="#home">
-      <img data-cfg-src="topLogo" src="assets/logo.webp" alt="Logo" class="brand-logo" />
+    <a class="brand" href="#home" aria-label="NekoHome 首页">
+      <img data-cfg-src="topLogo" src="assets/logo.webp" alt="" class="brand-logo" width="1536" height="1024" loading="eager" decoding="async" />
       <span class="brand-name" data-name-cfg="brandName">NekoHome</span>
     </a>
     <div class="topbar-right">
@@ -44,7 +48,7 @@
         </svg>
       </button>
       <nav class="nav" aria-label="主导航">
-        <a class="nav-link is-active" href="#home">首页</a>
+        <a class="nav-link is-active" href="#home" aria-current="location">首页</a>
         <a class="nav-link" href="#about">关于</a>
         <a class="nav-link" href="#products">作品</a>
         <a class="nav-link" href="#join">加入</a>
@@ -53,116 +57,92 @@
     </div>
   </header>
 
-  <main>
-    <!-- 第 1 页 · 首页（左对齐大字 + 明确的「看看作品」入口） -->
-    <section class="hero" id="home">
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" tabindex="-1" aria-labelledby="home-title">
       <div class="hero-stage">
         <div class="hero-inner">
           <p class="hero-eyebrow" data-cfg="heroTags">独立 · 开源 · 创造</p>
-          <h1 class="hero-title" data-cfg="studioName">NekoHome</h1>
+          <h1 class="hero-title" id="home-title" data-cfg="studioName">NekoHome</h1>
           <p class="hero-slogan" data-cfg="slogan">把灵感，做成作品</p>
         </div>
-        <!-- CTA 放在动画区域（.hero-inner）之外，滚动时保持稳定可点 -->
+        <!-- CTA 放在动画区域之外，滚动时保持稳定可点 -->
         <div class="hero-actions">
           <a class="btn-primary" href="#products">看看作品</a>
           <a class="link-quiet" href="#about">了解我们</a>
         </div>
       </div>
-      <!-- 动态淡网格画布（默认隐藏；仅精细指针启用，静态 CSS 网格兜底） -->
-      <canvas class="hero-grid-canvas" id="hero-grid" aria-hidden="true"></canvas>
       <a class="scroll-hint" href="#about">
         <span>向下滚动</span>
         <span class="scroll-hint-line"><i></i></span>
       </a>
     </section>
 
-    <!-- 第 2 页 · 关于（无卡片盒：文字与图直接排布） -->
-    <section class="panel" id="about">
+    <section class="panel" id="about" tabindex="-1" aria-labelledby="about-title">
       <div class="panel-inner container-xl">
         <div class="row align-items-center g-5">
           <div class="col-lg-6 reveal">
             <article>
               <span class="kicker">ABOUT US</span>
-              <h2 class="panel-title" data-cfg="about.title">关于我们</h2>
-              <div class="about-text" data-cfg-list="about.paragraphs"></div>
+              <h2 class="panel-title" id="about-title" data-cfg="about.title">关于我们</h2>
+              <div class="about-text" data-cfg-list="about.paragraphs">
+                <p>NekoHome 是一个开源工作室。我们从日常使用中遇到的小问题出发，设计界面，编写代码，做出自己也愿意每天使用的工具。</p>
+              </div>
               <ul class="about-tags" data-cfg-tags="about.tags"></ul>
             </article>
           </div>
           <div class="col-lg-6 reveal" style="--d: .12s">
             <figure class="about-media">
-              <img data-cfg-src="aboutImage" src="assets/about.webp" alt="工作室形象图" width="800" height="600" loading="lazy" />
+              <img data-cfg-src="aboutImage" src="assets/about.webp" alt="工作室形象图" width="1024" height="756" loading="lazy" decoding="async" />
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 第 3 页 · 作品 -->
-    <section class="panel" id="products">
+    <section class="panel" id="products" tabindex="-1" aria-labelledby="products-title">
       <div class="panel-inner container-xl">
         <div class="section-heading reveal">
           <span class="kicker">OPEN SOURCE</span>
-          <h2 class="panel-title">我们的作品</h2>
-          <p class="panel-sub">一些正在打磨的小工具，也欢迎你一起参与。</p>
+          <h2 class="panel-title" id="products-title" data-cfg="products.title">开源作品</h2>
+          <p class="panel-sub" data-cfg="products.description">在 GitHub 查看源代码和更新记录，或前往项目主页试用。</p>
         </div>
-        <!-- 仓库卡片由 js/app.js 根据 data/repos.json 自动渲染 -->
-        <div class="repo-grid row g-4" id="repo-grid"></div>
+        <div class="repo-grid row g-4" id="repo-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 第 4 页 · 加入我们 -->
-    <section class="panel" id="join">
+    <section class="panel" id="join" tabindex="-1" aria-labelledby="join-title">
       <div class="panel-inner container-xl">
         <div class="section-heading reveal">
           <span class="kicker">JOIN US</span>
-          <h2 class="panel-title" data-cfg="join.title">加入我们</h2>
-          <p class="panel-sub" data-cfg="join.description"></p>
+          <h2 class="panel-title" id="join-title" data-cfg="join.title">参与项目</h2>
+          <p class="panel-sub" data-cfg="join.description">无论是否会写代码，都可以从感兴趣的项目开始。</p>
         </div>
-        <!-- 加入理由条目：JS 按 config.json 的 join.cards 渲染（此处为兜底静态内容） -->
-        <div class="join-grid row g-4" id="join-cards">
-          <div class="col-md-4 reveal">
-            <div class="join-card">
-              <h3>即时交流</h3>
-              <p>灌水摸鱼、答疑互助，群里随时聊</p>
-            </div>
-          </div>
-          <div class="col-md-4 reveal" style="--d: .08s">
-            <div class="join-card">
-              <h3>参与开发</h3>
-              <p>提 PR、报 Bug，一起打磨作品</p>
-            </div>
-          </div>
-          <div class="col-md-4 reveal" style="--d: .16s">
-            <div class="join-card">
-              <h3>围观学习</h3>
-              <p>潜水围观也不错，先混个脸熟</p>
-            </div>
-          </div>
-        </div>
-        <!-- QQ 群区（无卡片托盘，直接排布） -->
-        <div class="qq-card reveal" style="--d: .15s">
+        <div class="join-grid row g-4" id="join-cards"></div>
+        <nav class="social-links" id="social-links" aria-label="工作室社交链接">
+          <a class="btn-ghost" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">GitHub 组织主页</a>
+        </nav>
+        <div class="qq-card reveal" style="--d: .15s" hidden>
           <div class="qq-info">
             <span class="qq-label" data-cfg="join.qqLabel">QQ 群号</span>
-            <code class="qq-number" id="qq-number">—</code>
+            <code class="qq-number" id="qq-number"></code>
           </div>
           <div class="qq-actions">
             <button class="btn-ghost" id="copy-qq" type="button" data-cfg="join.copyButton">复制群号</button>
-            <a class="btn-primary" id="qq-join" href="#" target="_blank" rel="noopener" data-cfg="join.joinButton">一键加入群聊</a>
+            <a class="btn-primary" id="qq-join" target="_blank" rel="noopener noreferrer" data-cfg="join.joinButton">加入 QQ 群</a>
           </div>
-          <p class="qq-tip" data-cfg="join.qqTip">点击复制群号，或一键跳转 QQ 加群</p>
+          <p class="qq-tip" data-cfg="join.qqTip" hidden></p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 页脚 -->
   <footer class="footer">
     <div class="footer-inner container-xl">
       <a class="footer-brand" href="#home">
-        <img data-cfg-src="footerLogo" src="assets/logo.webp" alt="" class="footer-logo" />
+        <img data-cfg-src="footerLogo" src="assets/logo.webp" alt="" class="footer-logo" width="1536" height="1024" loading="lazy" decoding="async" />
         <span class="footer-name" data-name-cfg="footerName">NekoHome</span>
       </a>
-      <nav class="footer-nav">
+      <nav class="footer-nav" aria-label="页脚导航">
         <a href="#home">首页</a>
         <a href="#about">关于</a>
         <a href="#products">作品</a>
@@ -170,7 +150,7 @@
       </nav>
       <div class="footer-icp">
         <span data-cfg="copyright">© 2026 NekoHome · 保留所有权利</span>
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" id="icp-link"></a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" id="icp-link" hidden></a>
       </div>
     </div>
   </footer>
@@ -179,10 +159,8 @@
 
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="vendor/lenis/lenis.min.js"></script>
-  <!-- 首页动态网格：独立于 app.js，加载失败不影响主逻辑 -->
-  <script src="js/hero-grid.js"></script>
-  <!-- 顶栏 / 页脚名称配置解析（纯函数，可被 node --test 测试） -->
   <script src="js/brand-name.js"></script>
+  <script src="js/site-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

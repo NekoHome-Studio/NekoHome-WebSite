@@ -56,15 +56,38 @@ function initTheme() {
 }
 
 /* ---------- 站点配置（data/config.json） ---------- */
-async function loadConfig() {
-  try {
-    const res = await fetch("data/config.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.json();
-  } catch (err) {
-    console.warn("[config] 读取 data/config.json 失败：", err);
-    return null;
+const { loadJson, fetchRepo, httpUrl } = window.NekoData;
+
+function applyContacts(cfg) {
+  const links = $("#social-links");
+  links.replaceChildren();
+  if (Array.isArray(cfg.socialLinks)) {
+    for (const item of cfg.socialLinks) {
+      const url = httpUrl(item?.url);
+      if (!url || typeof item.label !== "string" || !item.label.trim()) continue;
+      const a = document.createElement("a");
+      a.className = "btn-ghost";
+      a.href = url;
+      a.textContent = item.label.trim();
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      links.append(a);
+    }
   }
+  links.hidden = !links.childElementCount;
+
+  const group = String(cfg.qqGroup ?? "").trim();
+  const url = httpUrl(cfg.qqJoinUrl);
+  $(".qq-card").hidden = !group && !url;
+  $(".qq-info").hidden = $("#copy-qq").hidden = !group;
+  $("#qq-number").textContent = group;
+  $("#qq-join").hidden = !url;
+  if (url) $("#qq-join").href = url;
+  $(".qq-tip").hidden = !$(".qq-tip").textContent.trim();
+
+  const icp = $("#icp-link");
+  icp.textContent = String(cfg.icp ?? "").trim();
+  icp.hidden = !icp.textContent;
 }
 
 /* ---------- 顶栏 / 页脚名称（跟随 studioName / 自定义文字 / 图片） ----------
@@ -99,13 +122,11 @@ function applyConfig(cfg) {
     if (Array.isArray(v)) el.innerHTML = v.map(t => `<li>${esc(t)}</li>`).join("");
   });
   applyNameConfig(cfg);
-  if (cfg.studioName) document.title = cfg.studioName;
-  if (cfg.qqGroup) {
-    $("#qq-number").textContent = cfg.qqGroup;
-    $("#copy-qq").dataset.text = cfg.qqGroup;
+  applyContacts(cfg);
+  if (cfg.studioName) {
+    document.title = `${cfg.studioName} 工作室 · 开源项目与参与指南`;
+    $(".brand").setAttribute("aria-label", `${cfg.studioName} 首页`);
   }
-  if (cfg.qqJoinUrl) $("#qq-join").href = cfg.qqJoinUrl;
-  if (cfg.icp) $("#icp-link").textContent = cfg.icp;
 
   // 背景图路径与遮罩强度（首页 / 其它页分开可调，0~1）
   // 注意：Chromium 按「使用变量的样式表」解析变量内相对 url()，必须先转绝对路径
@@ -170,11 +191,24 @@ function moveIndicator(link) {
 function setActive(id) {
   const link = navLinks.find(l => l.getAttribute("href") === "#" + id);
   if (!link || link.classList.contains("is-active")) return;
-  navLinks.forEach(l => l.classList.toggle("is-active", l === link));
+  navLinks.forEach(l => {
+    l.classList.toggle("is-active", l === link);
+    if (l === link) l.setAttribute("aria-current", "location");
+    else l.removeAttribute("aria-current");
+  });
   moveIndicator(link);
 }
 
 function updateActive() {
+  // 竖屏可能同时容纳多个区块。聚焦区块的标题仍在屏内时，不让中点覆盖锚点。
+  const focused = document.activeElement.closest("main > section");
+  if (focused) {
+    const title = focused.querySelector("h1, h2").getBoundingClientRect();
+    if (title.bottom > topbar.offsetHeight && title.top < window.innerHeight) {
+      setActive(focused.id);
+      return;
+    }
+  }
   const mid = window.scrollY + window.innerHeight / 2;
   let current = navSections[0].id;
   for (const sec of navSections) {
@@ -185,7 +219,9 @@ function updateActive() {
 
 function initNav() {
   const reposition = () => moveIndicator($(".nav-link.is-active"));
-  window.addEventListener("resize", reposition);
+  // 两个锚点可能落在同一个滚动位置，此时浏览器不会再发 scroll。
+  $("main").addEventListener("focusin", updateActive);
+  window.addEventListener("resize", () => { updateActive(); reposition(); });
   window.addEventListener("load", reposition);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposition);
   reposition();
@@ -245,6 +281,8 @@ function initSmoothScroll(cfg) {
   // 锚点跳转交给 Lenis，保证惯性滚动体验一致
   $$('a[href^="#"]').forEach(a => {
     a.addEventListener("click", e => {
+      // 键盘和辅助技术触发的原生锚点会同时移动焦点和 Tab 起点。
+      if (!e.detail || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const hash = a.getAttribute("href");
       if (hash.length < 2) return;
       const el = $(hash);
@@ -275,46 +313,29 @@ const ICONS = {
 
 const fmtNum = n => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n));
 
-function parseRepoUrl(url) {
-  const m = String(url).trim().match(/github\.com\/([^/\s]+)\/([^/#?\s]+)/i);
-  return m ? { owner: m[1], repo: m[2].replace(/\.git$/i, "") } : null;
-}
-
-async function fetchRepo(url) {
-  const parsed = parseRepoUrl(url);
-  if (!parsed) return { error: "链接格式不是 GitHub 仓库：" + url };
-  try {
-    const res = await fetch(`https://api.github.com/repos/${parsed.owner}/${parsed.repo}`);
-    if (res.status === 404) return { error: `仓库不存在：${parsed.owner}/${parsed.repo}` };
-    if (res.status === 403) return { error: "GitHub API 访问频率受限，请稍后再试" };
-    if (!res.ok) return { error: `请求失败（HTTP ${res.status}）` };
-    const d = await res.json();
-    return {
-      name: d.full_name,
-      desc: d.description || "这个仓库还没有简介 ~",
-      stars: d.stargazers_count,
-      forks: d.forks_count,
-      url: d.html_url
-    };
-  } catch {
-    return { error: "网络异常，无法连接 GitHub API" };
-  }
-}
-
 function repoCard(r) {
   if (r.error) {
     return `<div class="col-md-6 col-lg-4"><div class="repo-card repo-error"><strong>加载失败</strong><p>${esc(r.error)}</p></div></div>`;
   }
+  const topics = r.topics.map(t => `<li>#${esc(t)}</li>`).join("");
+  const updated = r.updated_at
+    ? `<time datetime="${esc(r.updated_at)}">更新于 ${new Date(r.updated_at).toLocaleDateString("zh-CN")}</time>` : "";
+  const meta = [
+    r.language && `<span>${esc(r.language)}</span>`, updated,
+    r.stale && "<span>上次缓存</span>"
+  ].filter(Boolean).join("");
   return `<div class="col-md-6 col-lg-4">
-    <a class="repo-card" href="${esc(r.url)}" target="_blank" rel="noopener">
-      <div class="repo-head">${ICONS.book}<span class="repo-name">${esc(r.name)}</span></div>
+    <article class="repo-card">
+      <h3 class="repo-head">${ICONS.book}<a class="repo-name" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
       <p class="repo-desc">${esc(r.desc)}</p>
+      ${topics ? `<ul class="repo-topics" aria-label="仓库话题">${topics}</ul>` : ""}
+      ${meta ? `<div class="repo-meta">${meta}</div>` : ""}
       <div class="repo-foot">
-        <span class="repo-stat">${ICONS.star}${fmtNum(r.stars)}</span>
-        <span class="repo-stat">${ICONS.fork}${fmtNum(r.forks)}</span>
-        <span class="repo-link">GitHub ↗</span>
+        <span class="repo-stat">${ICONS.star}<span class="visually-hidden">Star </span>${fmtNum(r.stars)}</span>
+        <span class="repo-stat">${ICONS.fork}<span class="visually-hidden">Fork </span>${fmtNum(r.forks)}</span>
+        ${r.homepage ? `<a class="repo-link" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.name)} 项目主页">项目主页 ↗</a>` : ""}
       </div>
-    </a></div>`;
+    </article></div>`;
 }
 
 function errorCard(title, msg, retry) {
@@ -334,11 +355,9 @@ async function loadRepos() {
   const grid = $("#repo-grid");
   let urls;
   try {
-    const res = await fetch("data/repos.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    urls = await res.json();
+    urls = await loadJson("repos");
   } catch {
-    grid.innerHTML = errorCard("读取 data/repos.json 失败", "请通过本地服务器访问页面（直接双击以 file:// 打开时，浏览器会拦截本地文件请求）", true);
+    grid.innerHTML = errorCard("无法读取作品列表", "请通过 HTTP 服务访问，并检查仓库列表文件及 JSON 格式。", true);
     return;
   }
   if (!Array.isArray(urls) || urls.length === 0) {
@@ -376,8 +395,8 @@ async function copyText(text) {
 }
 
 function initCopy() {
-  $("#copy-qq").addEventListener("click", async e => {
-    const text = e.currentTarget.dataset.text || $("#qq-number").textContent.trim();
+  $("#copy-qq").addEventListener("click", async () => {
+    const text = $("#qq-number").textContent.trim();
     const ok = await copyText(text);
     showToast(ok ? "QQ 群号已复制到剪贴板" : "复制失败，请手动复制");
   });
@@ -385,7 +404,10 @@ function initCopy() {
 
 /* ---------- 启动 ---------- */
 (async function init() {
-  const cfgPromise = loadConfig();
+  const cfgPromise = loadJson("config").catch(err => {
+    console.warn("[config] 无法读取站点配置：", err);
+    return null;
+  });
   initTheme();
 
   const cfg = await cfgPromise;
