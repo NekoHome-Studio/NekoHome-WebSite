@@ -211,7 +211,6 @@ a:focus-visible, button:focus-visible {
   font-weight: 700;
   letter-spacing: .02em;
 }
-.brand-logo { height: 34px; width: auto; border-radius: 8px; }
 .brand-name { font-size: 17px; }
 
 /* 名称可配置为图片：位图用 <img>，SVG 内联 <svg>（可继承主题变量）；
@@ -606,7 +605,6 @@ a:focus-visible, button:focus-visible {
   gap: 28px;
 }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
-.footer-logo { height: 56px; width: auto; border-radius: 12px; }
 .footer-name { font-size: clamp(20px, 2.4vw, 24px); font-weight: 800; letter-spacing: .03em; }
 .footer-nav { display: flex; gap: 26px; }
 .footer-nav a { color: var(--muted); font-size: 15px; transition: color .3s ease; }
@@ -665,10 +663,11 @@ a:focus-visible, button:focus-visible {
   .qq-info, .qq-actions { justify-content: center; }
 }
 @media (max-width: 599.98px) {
-  /* 阶段 1：隐藏顶栏工作室名字，保留 Logo 图与横排导航 */
+  /* 阶段 1：缩小顶栏字标，保留字标与横排导航 */
   .topbar { padding: 0 16px; }
   .topbar-right { gap: 8px; }
-  .brand-name { display: none; }
+  .brand-name { font-size: 15px; }
+  .brand-name svg, .brand-name img { max-height: 22px; }
   .nav-link { padding: 8px 9px; font-size: 14px; }
   .theme-toggle { width: 34px; height: 34px; }
   .hero { padding-bottom: 88px; }
@@ -677,7 +676,8 @@ a:focus-visible, button:focus-visible {
   .scroll-hint { display: none; }
 }
 @media (max-width: 449.98px) {
-  /* 阶段 2：导航文字竖写，指示器同步变为竖向 */
+  /* 阶段 2：字标进一步收敛，导航文字竖写，指示器同步变为竖向 */
+  .brand-name svg, .brand-name img { max-height: 18px; }
   .nav-link {
     writing-mode: vertical-lr;
     letter-spacing: .18em;
