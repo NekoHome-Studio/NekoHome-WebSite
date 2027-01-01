@@ -45,7 +45,8 @@ cp -n data/repos.example.json data/repos.json
 | --- | --- |
 | `data/config.json` / `data/config.example.json` | 工作室信息、社交链接、字号、版权、QQ/ICP 和滚动参数 |
 | `data/repos.json` / `data/repos.example.json` | 仓库链接数组，例如 `["https://github.com/NekoHome-Studio/NekoHome-WebSite"]` |
-| `assets/logo.webp` | Logo 图（顶栏 / 页脚共用，路径可在 config.json 分开改） |
+| `assets/logo-title.svg` | 顶栏 / 页脚 / 首页主标题字标（SVG 内联，自适应深浅主题） |
+| `assets/favicon.ico` | 浏览器标签页图标 |
 | `assets/about.webp` | 关于页 4:3 形象图（可替换为照片/插画） |
 | `assets/background.webp` | 首页固定背景图（可替换） |
 
@@ -64,7 +65,6 @@ cp -n data/repos.example.json data/repos.json
 | `qqGroup` / `qqJoinUrl` / `icp` | 群号与复制按钮、加群链接、备案号分别按需显示；留空不展示 |
 | `background` | 首页固定背景图路径 |
 | `mask.hero` / `mask.panel` | 首页遮罩强度（0~1，默认 0.35）/ 其它页面背景强度（0~1，默认 0.7，即 70% 半透明） |
-| `topLogo` / `footerLogo` | 顶栏 / 页脚图标路径（分开可配） |
 | `aboutImage` | 关于页 4:3 形象图路径 |
 | `scroll.lerp` | 惯性系数（0~1，越小越"糯"，默认 0.1） |
 | `scroll.wheelMultiplier` | 滚轮速度倍率 |
@@ -73,7 +73,7 @@ cp -n data/repos.example.json data/repos.json
 
 > SVG 名称的书写约定：内联后它属于页面 DOM，颜色请用页面变量（`.fg { fill: var(--text) }`、`.accent { fill: var(--accent) }`）或 `currentColor`，深色/浅色主题切换会自动生效；若在 `<img>` 里引用 SVG，CSS 变量进不去，只会使用兜底色。跨域 SVG 需要对方允许 CORS，否则自动退回文字。
 
-字标可同时设置正整数 `width` 和 `height` 预留宽高比。当前默认的 02 圆体猫尾字标是 [hearth-tail.svg](assets/wordmarks/hearth-tail.svg)。自行更换字标时同步更新 `brandName` 和 `footerName` 的图片路径与尺寸。
+字标可同时设置正整数 `width` 和 `height` 预留宽高比。当前默认字标是 [logo-title.svg](assets/logo-title.svg)。自行更换字标时同步更新 `brandName` 和 `footerName` 的图片路径与尺寸。
 
 社交链接示例（后两项仅示范格式，发布前换成真实地址或移除）：
 
