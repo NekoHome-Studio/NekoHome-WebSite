@@ -1,136 +1,156 @@
 # NekoHome-WebSite
 
-纯前端单页应用（SPA），零构建、零依赖安装，开箱即用。
+NekoHome 独立开源工作室官方网站。纯前端静态单页站点，零构建步骤、无外部运行时依赖，通过 JSON 配置即可维护全部内容。
 
-## 功能特性
+## 概览
 
-- **首页**：海报式底边落版，大字工作室名（支持 SVG 内联字标或本地 Manrope 600 字体）与操作入口位于画面下方，完整保留中上方的固定背景图；滚动时文字轻柔上移渐隐（CTA 按钮保持稳定可点）
-- **关于**：左侧简介文字（无卡片盒），右侧 3:2 形象图；标签为轻量纯文字（间隔号分隔，非胶囊）
-- **作品**：横向展陈目录，按配置顺序展示 GitHub 仓库名、简介、Star / Fork 数、主语言、话题、更新时间和项目主页；API 失败时保留重试与直达仓库入口
-- **参与与交流**：通用的 `contacts` 渠道清单，可自由配置任意社区链接、展示值、复制按钮和补充说明
-- **页脚**：三栏居中布局，含可配置名称（文字 / 跟随工作室名 / 图片）、4 个页面跳转与 ICP 备案号
-- **全局**：顶栏底部细线指示器随当前页顺畅移动、各页面收敛的进场动画
-- **滚动**：Lenis 惯性平滑滚动，内容驱动、无整屏吸附；降级时回退原生平滑滚动
-- **主题**：天青瓷双主题（纯净月白 / 深靛墨实底 + 天青点缀），顶栏正圆按钮切换，默认跟随系统，选择记忆在 localStorage；首屏夜景区域始终保持浅色前景确保对比度
-- **背景**：固定背景图（`assets/background.webp`，由 ffmpeg 自 jpg 转换）+ 柔和上下渐层遮罩；正文画布默认完全不透明实底，无光晕、无玻璃拟态、无渐变文字
-- **字体**：首页主标题备用本地托管的 Manrope SemiBold（latin 子集 WOFF2，来自官方 Google Fonts 分发，SIL OFL 1.1 许可证文本见 `assets/fonts/OFL.txt`），无远程运行时依赖
+- **海报式首屏**：底边落版排布工作室字标、标语与入口，完整保留中上方的固定背景画面；滚动时文字轻柔上移渐隐，操作按钮保持稳定可点。
+- **纯净正文画布**：关于我们（文图 3:2 排布）、开源项目（横向展陈目录，自动拉取 GitHub 仓库信息并在限流/失败时提供重试与直达入口）、参与与交流（通用 `contacts` 渠道清单，支持展示值、一键复制与外链）。
+- **天青瓷双主题**：深靛墨 / 纯净月白两套不透明实底配色，默认跟随系统主题，支持顶栏切换并记忆于 `localStorage`；首屏夜景区在浅色模式下仍维持浅色前景以确保对比度。
+- **交互与无障碍**：Lenis 惯性平滑滚动（降级时自动回退原生平滑滚动）、顶栏底部细线指示器、全宽断点自适应（`320px–1920px+`），支持 `prefers-reduced-motion`、跳转正文链接与完整键盘焦点流。
 
-## 本地运行
+## 快速开始
 
-在项目根目录启动静态服务器（不能直接双击 `file://` 打开站点）：
+站点依赖 `fetch` 读取本地 JSON 与 SVG，请通过 HTTP 服务访问（不可直接双击 `file://` 打开）：
 
 ```bash
-# 任选一种
+# 任选其一
 python -m http.server 8000
 npx serve .
 ```
 
-然后访问 http://127.0.0.1:8000/
+启动后访问 <http://127.0.0.1:8000/>。
 
-## 自定义配置
+部署时直接将仓库作为静态文件托管至 GitHub Pages、Cloudflare Pages 或任意 Web 服务器即可；绑定正式域名后，建议同步更新 `index.html` 中的 `<link rel="canonical">`。
 
-站点配置和作品列表分别读取 `data/config.json`、`data/repos.json`（若某文件返回 HTTP 404，会尝试回退同目录的 `.example.json`；其他 HTTP 错误和 JSON 格式错误不会被掩盖）。**所有部署到静态站点的 JSON 都对访客公开**，不要放入令牌或其他秘密。
+## 站点配置
 
+内容与作品分别由 `data/config.json` 和 `data/repos.json` 驱动（若请求返回 `404`，会尝试回退同目录的 `.example.json`；其他 HTTP 或 JSON 错误会直接提示）。
 
-| 文件 | 内容 |
+> 注意：静态站点中的所有 JSON 文件均对访客公开，请勿写入任何令牌或敏感信息。
+
+### 核心资源
+
+| 路径 | 用途 |
 | --- | --- |
-| `data/config.json` | 工作室信息、联系渠道、字号、版权、ICP 和滚动参数 |
-| `data/repos.json` | 仓库链接数组，例如 `["https://github.com/NekoHome-Studio/NekoHome-WebSite"]` |
-| `assets/logo-title.svg` | 顶栏 / 页脚 / 首页主标题字标（SVG 内联，自适应深浅主题） |
-| `assets/favicon.ico` | 浏览器标签页图标 |
-| `assets/about.webp` | 关于页 3:2 形象图（可替换为照片/插画） |
-| `assets/background.webp` | 首页固定背景图（可替换） |
+| `data/config.json` | 站点文案、品牌字标、联系方式、主题遮罩与滚动参数 |
+| `data/repos.json` | GitHub 仓库链接数组，按顺序展示 |
+| `assets/logo-title.svg` | 默认横向字标（内联 SVG，自动继承深浅主题色） |
+| `assets/logo-stacked.svg` | 堆叠版 SVG 图标（用于站点 `favicon`） |
+| `assets/favicon.ico` | 多分辨率兼容图标 |
+| `assets/about.webp` | 「关于我们」3:2 形象图 |
+| `assets/background.webp` | 首屏固定背景图 |
 
-### config.json 字段说明
+### `data/config.json` 字段速查
 
 | 字段 | 说明 |
 | --- | --- |
-| `studioName` / `slogan` / `heroTags` | 工作室名、标语、首页眉标 |
-| `brandName` / `footerName` | 顶栏 / 页脚名称，三种写法：省略或 `"{name}"` 跟随 `studioName`；普通字符串为自定义文字（支持 `{name}` 占位符）；`{ "image": "assets/brand.svg", "alt": "NekoHome", "height": 32 }` 用图片替代文字（svg / webp / png / jpg / gif / avif，本地路径、远程 URL 或 data URI 均可；`alt` 默认取 `studioName`，`height` 单位 px，省略时跟随原字号；加载失败自动退回文字）。其中 **SVG 会 fetch 后内联 `<svg>` 注入**，因此可以继承页面主题变量（`--text` / `--accent`），跟随顶栏深浅主题切换；位图仍用 `<img>` |
-| `hero.titleMinPx` / `titleVw` / `titleMaxPx` | 首页主标题字号 clamp() 三段：最小值、随视口缩放比例、最大值 |
-| `copyright` | 版权文本模板，`{year}` 和 `{name}` 会自动替换为当前年份与工作室名 |
-| `about.title` / `about.paragraphs` / `about.tags` | 关于页标题、段落数组和标签数组 |
-| `products.title` / `products.description` | 作品区标题与说明 |
-| `join.title` / `join.description` | 参与与交流区标题与说明 |
-| `contacts[]` | 通用联系与社区渠道数组，每项支持 `label`（名称）、`value`（展示值，等宽字体）、`copy`（待复制文本）、`copyLabel`（复制按钮文案，默认「复制」）、`url`（绝对 HTTP(S) 地址）、`action`（外链按钮文案，默认「前往访问」）、`note`（补充说明）、`primary`（是否使用主按钮样式）；空数组隐藏列表 |
-| `icp` | 备案号，留空不展示 |
-| `background` | 首页固定背景图路径 |
-| `mask.hero` / `mask.panel` | 首页遮罩强度（0~1，默认 0.35）/ 其它页面底板不透明度（0~1，默认 1） |
-| `aboutImage` | 关于页 3:2 形象图路径 |
-| `scroll.lerp` | 惯性系数（0~1，越小越"糯"，默认 0.1） |
-| `scroll.wheelMultiplier` | 滚轮速度倍率 |
-| `scroll.anchorDuration` | 导航锚点跳转动画时长（秒） |
+| `studioName` / `slogan` / `heroTags` | 工作室名称、标语、首屏眉标 |
+| `brandName` / `footerName` | 顶栏与页脚名称（支持文字、位图或内联 SVG，详见下方说明） |
+| `hero.titleMinPx` / `titleVw` / `titleMaxPx` | 首屏主标题 `clamp()` 三段字号参数 |
+| `copyright` | 页脚版权模板，自动替换 `{year}` 与 `{name}` |
+| `icp` | 备案号，留空自动隐藏 |
+| `about.title` / `paragraphs` / `tags` | 关于区标题、正文段落数组、轻量标签数组 |
+| `products.title` / `description` | 开源项目区标题与简介 |
+| `join.title` / `description` | 参与与交流区标题与简介 |
+| `contacts[]` | 通用联系与社区渠道列表（详见下方示例），为空时自动隐藏 |
+| `background` / `aboutImage` | 首屏背景图与关于区形象图路径 |
+| `mask.hero` / `mask.panel` | 首屏遮罩强度（`0–1`，默认 `0.35`）与正文底板不透明度（`0–1`，默认 `1`） |
+| `scroll.lerp` / `wheelMultiplier` / `anchorDuration` | Lenis 惯性系数、滚轮倍率与锚点滚动时长（秒） |
 
-> SVG 名称的书写约定：内联后它属于页面 DOM，颜色请用页面变量（`.fg { fill: var(--text) }`、`.accent { fill: var(--accent) }`）或 `currentColor`，深色/浅色主题切换会自动生效；若在 `<img>` 里引用 SVG，CSS 变量进不去，只会使用兜底色。跨域 SVG 需要对方允许 CORS，否则自动退回文字。
+### 品牌名称写法（`brandName` / `footerName`）
 
-字标可同时设置正整数 `width` 和 `height` 预留宽高比。当前默认字标是 [logo-title.svg](assets/logo-title.svg)。自行更换字标时同步更新 `brandName` 和 `footerName` 的图片路径与尺寸。
+支持三种写法（首屏主标题复用 `brandName` 的内容，但忽略其固定高度）：
 
-联系与社区渠道示例：
+1. **跟随工作室名**：省略字段或写 `"{name}"`。
+2. **自定义文字**：任意字符串，支持 `{name}` 占位符，例如 `"{name} 工作室"`。
+3. **图片或内联 SVG**：
+   ```json
+   { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 136, "height": 28 }
+   ```
+   - `.svg` 会经 `fetch` 读取并内联为页面 `<svg>`（自动重写内部 `id` 避免冲突），从而继承 CSS 变量（`--text` / `--accent`）并随深浅主题实时切换；跨域 SVG 需服务端开启 CORS，否则自动退回文字。
+   - 位图（`webp` / `png` / `jpg` 等）使用 `<img>` 渲染，建议同时填写正整数 `width` 与 `height` 预留比例；加载失败时自动退回文字。
+
+### 通用联系渠道（`contacts`）
+
+每项均按需组合，支持 `label`（名称）、`value`（展示值，等宽字体）、`copy`（点击复制的文本）、`copyLabel`（复制按钮文案，默认「复制」）、`url`（仅接受绝对 `http(s)` 地址）、`action`（外链按钮文案，默认「前往访问」）、`note`（补充说明）和 `primary`（是否使用主按钮样式）：
 
 ```json
 {
   "contacts": [
-    { "label": "GitHub", "value": "NekoHome-Studio", "url": "https://github.com/NekoHome-Studio", "action": "访问主页" },
-    { "label": "QQ 群", "value": "1061239204", "copy": "1061239204", "url": "https://qm.qq.com/q/V5EGhg15S0", "action": "加入群聊" },
-    { "label": "邮箱", "value": "hi@nekohome.dev", "copy": "hi@nekohome.dev" }
+    {
+      "label": "GitHub",
+      "value": "NekoHome-Studio",
+      "url": "https://github.com/NekoHome-Studio",
+      "action": "访问主页"
+    },
+    {
+      "label": "QQ 群",
+      "value": "1061239204",
+      "copy": "1061239204",
+      "url": "https://qm.qq.com/q/V5EGhg15S0",
+      "action": "加入群聊"
+    },
+    {
+      "label": "邮箱",
+      "value": "hi@nekohome.dev",
+      "copy": "hi@nekohome.dev"
+    }
   ]
 }
 ```
 
-## 技术说明
-
-- Bootstrap 5.3 CSS（本地 `vendor/bootstrap/bootstrap.min.css`，仅使用网格与少量工具类，不引入 Bootstrap JS）+ 原生 CSS/JS，无构建步骤
-- 深浅主题基于 `data-bs-theme` + CSS 变量切换
-- GitHub API 匿名请求通常限 60 次/小时/IP。同一页面合并重复请求，同源 `localStorage` 按仓库缓存成功结果 10 分钟。到期后下次打开才重新请求；遇到限流或网络中断时会标出上次缓存。禁用存储时仍可请求，不保证跨刷新复用。不同端口、浏览器和访客不共享缓存。
-- `index.html` 静态提供标题、描述、作者、robots、Twitter Card 和相对路径 canonical（`./`）。部署到固定域名后，可将 canonical 改为正式绝对 URL。
-- 支持 `prefers-reduced-motion`、首个 Tab 跳至正文、原生键盘锚点和当前导航状态朗读。
-
-## 自测
-
-`node --test` 运行数据与字标单测（建议 Node.js 22+）。可选的浏览器自测使用已安装的 Edge 和 `playwright-core`，模拟本地文件与 GitHub 响应，不消耗 API 配额。以下 PowerShell 命令不会给站点添加运行时依赖：
-
-```powershell
-$tools = Join-Path $env:TEMP 'nekohome-browser-check'
-npm install --prefix $tools --ignore-scripts playwright-core
-$env:NODE_PATH = Join-Path $tools 'node_modules'
-node scripts/check-browser.cjs
-```
-
-检查项包括 320–1440px 的 11 种断点视口、1024×1366 平板竖屏、两种动效偏好、键盘焦点与主题切换、图片尺寸、示例回退、缓存命中、存储不可用和自定义社交入口。
-
 ## 目录结构
 
-```
-├── LICENSE             # MIT 许可证
-├── index.html          # 页面结构
-├── css/style.css       # 全部样式（双主题变量 + Manrope @font-face）
-├── js/app.js           # 页面渲染、主题、导航与交互
-├── js/site-data.js     # 配置回退、GitHub API 和缓存
-├── js/brand-name.js    # 顶栏 / 页脚名称解析与渲染（文字 / 跟随 studioName / 位图 / SVG 内联，可测）
-├── tests/              # 数据加载、缓存、名称解析与渲染（node --test）
-├── scripts/check-browser.cjs  # 可选的浏览器自测
+```text
+├── index.html                   # 页面结构与首屏防闪烁主题脚本
+├── css/style.css                # 全部样式、双主题变量与本地字体声明
+├── js/
+│   ├── app.js                   # 页面渲染、主题切换、导航指示器与交互
+│   ├── brand-name.js            # 品牌名称解析与 SVG 内联渲染（含单测）
+│   └── site-data.js             # 配置加载、URL 校验、GitHub API 与缓存
 ├── data/
-│   ├── config.json     # 站点配置
-│   └── repos.json      # 仓库列表
+│   ├── config.json              # 站点配置
+│   └── repos.json               # 公开仓库列表
 ├── assets/
-│   ├── fonts/          # Manrope latin 600 WOFF2 + SIL OFL 1.1 许可证
-│   └── …               # 字标 SVG / favicon / 形象图 / 背景图
-└── vendor/
-    ├── bootstrap/      # Bootstrap 5.3.3 CSS 本地副本
-    └── lenis/          # Lenis 惯性平滑滚动本地副本
+│   ├── fonts/                   # Manrope SemiBold (WOFF2) 与 OFL 许可证
+│   ├── wordmarks/               # 组织头像等衍生品牌素材
+│   ├── logo-title.svg           # 横向内联字标
+│   ├── logo-stacked.svg         # 堆叠图标
+│   ├── favicon.ico              # 站点图标
+│   ├── about.webp               # 关于区形象图
+│   └── background.webp          # 首屏背景图
+├── vendor/
+│   ├── bootstrap/               # Bootstrap 5.3.3 CSS 本地副本（仅用网格与少量工具类）
+│   └── lenis/                   # Lenis 平滑滚动本地副本
+├── tests/                       # Node 原生单元测试
+├── scripts/check-browser.cjs    # 可选的本地浏览器端到端自测脚本
+└── LICENSE                      # MIT 许可证
 ```
 
-## 使用到的三方组件
+## 缓存策略与测试
 
-**[Lenis](https://github.com/darkroomengineering/lenis)**: MIT License
+- **GitHub API 缓存**：匿名 API 通常限制 `60 次/小时/IP`。同一页面会合并同仓库的并发请求，并在同源 `localStorage` 中缓存成功结果 10 分钟；缓存过期后若遇到限流或断网会自动回退展示上次缓存并标明状态，存储被禁用时仍可正常请求。
+- **单元测试**（建议 Node.js 22+）：
+  ```bash
+  node --test
+  ```
+- **可选浏览器自测**：使用本机 Edge 与临时安装的 `playwright-core` 模拟本地文件与 GitHub 响应（不消耗外网 API 配额，不向仓库引入依赖），覆盖 `320px–1440px` 11 种断点视口、平板竖屏、键盘焦点流、主题切换、缓存命中与自定义渠道配置：
+  ```powershell
+  $tools = Join-Path $env:TEMP 'nekohome-browser-check'
+  npm install --prefix $tools --ignore-scripts playwright-core
+  $env:NODE_PATH = Join-Path $tools 'node_modules'
+  node scripts/check-browser.cjs
+  ```
 
-**Bootstrap**: MIT License
+## 第三方组件与素材
 
-**Manrope SemiBold**: [License](assets/fonts/OFL.txt)
+以下组件与素材不包含在本仓库 MIT 许可范围内：
 
-**默认背景图片**: [原始出处](https://www.pixiv.net/artworks/72916889)。侵权请联系删除
-
-以上所列组件不包含在本仓库许可内
+- **[Lenis](https://github.com/darkroomengineering/lenis)** — MIT License
+- **[Bootstrap](https://getbootstrap.com/)** — MIT License
+- **Manrope SemiBold** — [SIL OFL 1.1](assets/fonts/OFL.txt)
+- **默认背景图片** — [原始出处](https://www.pixiv.net/artworks/72916889)（侵权请联系删除）
 
 ## License
 
