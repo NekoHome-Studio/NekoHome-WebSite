@@ -21,62 +21,69 @@
   --bs-border-radius-lg: 1.1rem;
   --bs-border-radius-sm: .6rem;
 
-  /* 克制的蓝色点缀（仅用于链接、指示、悬停描边等少量场景） */
-  --accent: #7fa8d9;        /* 深底上的点缀色 */
-  --accent-strong: #9cc0ea; /* 深底上的链接/悬停 */
-  --radius: .9rem;
-  --radius-sm: .6rem;
+  /* 克制的晴空蓝点缀 */
+  --accent: #7cb0ea;
+  --accent-strong: #9cc6f4;
+  --accent-soft: rgba(124, 176, 234, .13);
+  --radius: 1rem;
+  --radius-sm: .75rem;
   --topbar-h: 68px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
 
-  /* 深色主题（默认）：炭灰 */
-  --bg-base: #191a1c;
-  --line: rgba(236, 234, 229, .1);
+  /* 深色主题（默认）：夜靛灰，与星空背景同气场 */
+  --bg-base: #111520;
+  --line: rgba(218, 228, 250, .11);
   /* 背景图与遮罩（路径 / 强度可在 config.json 覆盖，JS 注入对应变量） */
   --bg-image: url("../assets/background.webp");
-  --panel-color: 25, 26, 28;
-  --panel-op: .7;             /* 其它页背景强度（与 config.json 默认值一致，0.7 = 70% 半透明） */
+  --panel-color: 17, 21, 32;
+  --panel-op: .7;
   --panel: rgba(var(--panel-color), var(--panel-op));
-  --mask-color: 14, 15, 17;
-  --mask-hero-op: .35;        /* 首页遮罩强度（与 config.json 默认值一致） */
-  --grid-line: rgba(235, 233, 228, .06); /* 首页淡网格线色（深底） */
-  --card: #222326;
-  --card-hover: #28292d;
-  --text: #ebe9e4;
-  --muted: rgba(235, 233, 228, .62);
-  --faint: rgba(235, 233, 228, .4);
-  --topbar-bg: rgba(20, 21, 23, .9);
-  --footer-bg: #131415;
-  --toast-bg: #2a2b2e;
-  --shadow: rgba(0, 0, 0, .35);
+  --mask-color: 14, 18, 28;
+  --mask-hero-op: .35;
+  --grid-line: rgba(235, 240, 252, .065); /* 首页淡网格线色（深底） */
+  --card: rgba(24, 30, 45, .86);
+  --card-hover: rgba(31, 39, 58, .94);
+  --text: #edf0f7;
+  --muted: rgba(237, 240, 247, .66);
+  --faint: rgba(237, 240, 247, .42);
+  --topbar-bg: rgba(15, 19, 30, .88);
+  --footer-bg: rgba(13, 17, 27, .94);
+  --toast-bg: #22293b;
+  --shadow: rgba(4, 7, 15, .45);
   /* 主按钮文字色：深底上浅色蓝配深色墨字，保证对比度 */
-  --button-text: #14171c;
+  --button-text: #0f1420;
+  --nav-pill-bg: rgba(255, 255, 255, .13);
+  --nav-pill-border: rgba(255, 255, 255, .18);
 }
 
 [data-bs-theme="light"] {
-  /* 浅色主题：暖白 + 墨色文字 */
-  --accent: #2e6bb4;
-  --accent-strong: #275d9e;
-  --bg-base: #fdfcf9;
-  --line: rgba(32, 30, 26, .12);
-  --panel-color: 253, 252, 249;
+  /* 浅色主题：温润纸白 + 深靛墨字 */
+  --accent: #2c6ec2;
+  --accent-strong: #2159a3;
+  --accent-soft: rgba(44, 110, 194, .09);
+  --bg-base: #faf8f4;
+  --line: rgba(26, 34, 54, .11);
+  --panel-color: 250, 248, 244;
   --panel-op: .7;
   --panel: rgba(var(--panel-color), var(--panel-op));
   --mask-color: 250, 248, 244;
   --mask-hero-op: .35;
-  --grid-line: rgba(33, 31, 27, .06); /* 首页淡网格线色（浅底） */
-  --card: #ffffff;
-  --card-hover: #f3f1ec;
-  --text: #211f1b;
-  --muted: rgba(33, 31, 27, .62);
-  --faint: rgba(33, 31, 27, .42);
-  --topbar-bg: rgba(253, 252, 249, .92);
-  --footer-bg: #f2f0ea;
-  --toast-bg: #2b2c2f;
-  --shadow: rgba(32, 30, 26, .12);
+  --grid-line: rgba(30, 35, 48, .07); /* 首页淡网格线色（浅底） */
+  --card: rgba(255, 255, 255, .92);
+  --card-hover: #ffffff;
+  --text: #1e2330;
+  --muted: rgba(30, 35, 48, .66);
+  --faint: rgba(30, 35, 48, .44);
+  --topbar-bg: rgba(250, 248, 244, .9);
+  --footer-bg: rgba(240, 236, 227, .94);
+  --toast-bg: #22293b;
+  --shadow: rgba(24, 32, 52, .14);
   /* 浅底上深蓝配白字 */
   --button-text: #ffffff;
+  --nav-pill-bg: rgba(250, 248, 244, .7);
+  --nav-pill-border: rgba(30, 35, 48, .14);
 }
 
 /* ---------- 基础 ---------- */
@@ -119,7 +126,7 @@ html::-webkit-scrollbar { display: none; }
 
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
-ul { list-style: none; margin: 0; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
 button { font-family: inherit; }
 ::selection { background: rgba(127, 168, 217, .35); }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -210,6 +217,17 @@ a:focus-visible, button:focus-visible {
   gap: 10px;
   font-weight: 700;
   letter-spacing: .02em;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+/* 首页顶部时隐藏顶栏字标（避免与首屏大标题重复），顶栏染色或键盘聚焦时轻柔浮现 */
+.topbar.scrolled .brand,
+.brand:focus-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 .brand-name { font-size: 17px; }
 
@@ -282,7 +300,10 @@ a:focus-visible, button:focus-visible {
   pointer-events: none;
 }
 
-/* ---------- 第 1 页 · 首页（左对齐 + 明确的主按钮） ---------- */
+.topbar:not(.scrolled) .nav-indicator {
+  background: var(--nav-pill-bg);
+  border-color: var(--nav-pill-border);
+}
 .hero {
   position: relative;
   z-index: 0;
@@ -292,7 +313,7 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   padding: var(--topbar-h) clamp(20px, 5vw, 64px) 96px;
 }
-.hero-stage { animation: fadeUp .8s var(--ease) .05s both; }
+.hero-stage { width: 100%; max-width: 640px; animation: fadeUp .8s var(--ease) .05s both; }
 /* 只有文字区参与滚动缩小/上移/渐隐，transform-origin 靠左保持左对齐缩放 */
 .hero-inner {
   will-change: transform, opacity;
@@ -313,6 +334,13 @@ a:focus-visible, button:focus-visible {
   letter-spacing: -.035em;
   line-height: 1.12;
   color: var(--text);
+}
+.hero-title svg,
+.hero-title img {
+  display: block;
+  width: min(100%, calc(var(--hero-title-size, clamp(44px, 10vw, 100px)) * 5.2));
+  height: auto;
+  max-width: 100%;
 }
 .hero-slogan {
   margin-top: 20px;
@@ -372,14 +400,6 @@ a:focus-visible, button:focus-visible {
 .section-heading { max-width: 640px; }
 .section-heading .panel-sub { max-width: 54ch; }
 
-.kicker {
-  display: inline-block;
-  font-size: 12px;
-  letter-spacing: .3em;
-  color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 12px;
-}
 .panel-title {
   font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 800;
@@ -535,7 +555,7 @@ a:focus-visible, button:focus-visible {
 .qq-label { color: var(--muted); font-size: 14px; }
 /* 群号仅保留等宽字体强调，不再套内层底色/边框 */
 .qq-number {
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 700;
   letter-spacing: .06em;
@@ -696,6 +716,7 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html.native-scroll, html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .brand { transition: none; transform: none; }
   .hero-stage, .scroll-hint, .topbar { animation: none; }
   .scroll-hint-line i, .sk { animation: none; }
 }

@@ -90,12 +90,13 @@ function applyContacts(cfg) {
   icp.hidden = !icp.textContent;
 }
 
-/* ---------- 顶栏 / 页脚名称（跟随 studioName / 自定义文字 / 图片） ----------
+/* ---------- 顶栏 / 页脚 / 首页主标题名称（跟随 studioName / 自定义文字 / 图片） ----------
    解析与 DOM 写入都在 js/brand-name.js（纯函数 + fake DOM 单测），这里只负责取配置。 */
 function applyNameConfig(cfg) {
   const api = window.NekoBrandName;
-  $$("[data-name-cfg]").forEach(el => {
-    const raw = getPath(cfg, el.dataset.nameCfg);
+  const tasks = [];
+  const renderInto = (el, key, keepHeight) => {
+    const raw = getPath(cfg, key);
     if (!api) {
       // brand-name.js 未加载时的降级：仅支持文字写法
       if (typeof raw === "string" && raw.trim()) {
@@ -103,12 +104,18 @@ function applyNameConfig(cfg) {
       }
       return;
     }
-    api.render(el, api.resolve(raw, cfg.studioName), cfg.studioName);
-  });
+    const resolved = api.resolve(raw, cfg.studioName);
+    const target = keepHeight ? resolved : { ...resolved, height: null };
+    const ret = api.render(el, target, cfg.studioName);
+    if (ret && typeof ret.then === "function") tasks.push(ret);
+  };
+  $$("[data-name-cfg]").forEach(el => renderInto(el, el.dataset.nameCfg, true));
+  $$("[data-hero-name]").forEach(el => renderInto(el, el.dataset.heroName, false));
+  return Promise.all(tasks);
 }
 
 function applyConfig(cfg) {
-  if (!cfg) return;
+  if (!cfg) return Promise.resolve();
   $$("[data-cfg]").forEach(el => {
     const v = getPath(cfg, el.dataset.cfg);
     if (typeof v === "string") el.textContent = v;
@@ -121,7 +128,7 @@ function applyConfig(cfg) {
     const v = getPath(cfg, el.dataset.cfgTags);
     if (Array.isArray(v)) el.innerHTML = v.map(t => `<li>${esc(t)}</li>`).join("");
   });
-  applyNameConfig(cfg);
+  const nameReady = applyNameConfig(cfg);
   applyContacts(cfg);
   if (cfg.studioName) {
     document.title = `${cfg.studioName} 工作室 · 开源项目与参与指南`;
@@ -173,6 +180,7 @@ function applyConfig(cfg) {
         </div>
       </div>`).join("");
   }
+  return nameReady;
 }
 
 /* ---------- 顶栏滑动指示器 & 当前页高亮 ---------- */
@@ -227,22 +235,26 @@ function initNav() {
   reposition();
 }
 
-/* ---------- 首页大字动画：滚动时缩小、上移、渐隐（仅文字区，CTA 不受影响） ---------- */
+/* ---------- 首页大字动画 & 顶栏延后染色 ----------
+   文字区随滚动缩小、上移、渐隐（CTA 不受影响）；
+   顶栏在即将碰到大标题时（间距 <= 56px）才染色并轻柔浮现顶栏字标。 */
 function initParallax() {
   const heroInner = $(".hero-inner");
+  const heroTitle = $(".hero-title");
   const scrollHint = $(".scroll-hint");
   let ticking = false;
 
   function frame() {
     const y = window.scrollY;
-    topbar.classList.toggle("scrolled", y > 8);
     if (!reduceMotion) {
-      const vh = window.innerHeight;
+      const vh = window.innerHeight || 1;
       const p = Math.min(Math.max(y / vh, 0), 1);
       heroInner.style.transform = `translate3d(0, ${(-y * 0.42).toFixed(1)}px, 0) scale(${(1 - p * 0.42).toFixed(3)})`;
       heroInner.style.opacity = Math.max(0, 1 - p * 1.05).toFixed(3);
-      scrollHint.style.opacity = Math.max(0, 1 - p * 2.5).toFixed(3);
+      if (scrollHint) scrollHint.style.opacity = Math.max(0, 1 - p * 2.5).toFixed(3);
     }
+    const titleTop = heroTitle.getBoundingClientRect().top;
+    topbar.classList.toggle("scrolled", y > 4 && titleTop <= topbar.offsetHeight + 56);
     updateActive();
     ticking = false;
   }
@@ -411,7 +423,7 @@ function initCopy() {
   initTheme();
 
   const cfg = await cfgPromise;
-  applyConfig(cfg);
+  await applyConfig(cfg);
 
   initNav();
   initSmoothScroll(cfg);
