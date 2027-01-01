@@ -2,8 +2,8 @@
   "studioName": "NekoHome",
   "brandName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 136, "height": 28 },
   "footerName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 184, "height": 38 },
-  "slogan": "随遇而想，随念而动",
-  "heroTags": "独立 · 开源 · 创造",
+  "slogan": "从一个念头开始",
+  "heroTags": "独立开源工作室",
   "hero": {
     "titleMinPx": 44,
     "titleVw": 10,
@@ -22,7 +22,7 @@
     "anchorDuration": 1.15
   },
   "socialLinks": [
-    { "label": "GitHub 组织主页", "url": "https://github.com/NekoHome-Studio" }
+    { "label": "GitHub 主页", "url": "https://github.com/NekoHome-Studio" }
   ],
   "qqGroup": "1061239204",
   "qqJoinUrl": "https://qm.qq.com/q/V5EGhg15S0",
@@ -30,33 +30,33 @@
   "about": {
     "title": "关于我们",
     "paragraphs": [
-      "NekoHome 是一个开源工作室。我们从日常使用中遇到的小问题出发，设计界面，编写代码，做出自己也愿意每天使用的工具。",
-      "我们在 GitHub 上公开项目的源代码。你可以查看每个版本的变化，告诉我们哪些地方还不够顺手，或直接提交改进。"
+      "NekoHome 是一个独立开源工作室。我们留意日常使用中的细节，把想法做成干净、顺手的 Web 应用与工具。",
+      "项目源码与每次更新都公开在 GitHub 上。欢迎浏览和试用，也可以随时提出想法，和我们一起持续打磨。"
     ],
     "tags": ["开源开发", "Web 应用", "界面设计"]
   },
   "products": {
-    "title": "开源作品",
-    "description": "在 GitHub 查看源代码和更新记录，或前往项目主页试用。"
+    "title": "开源项目",
+    "description": "公开维护中的项目，可在 GitHub 查看源码与更新，或直接访问项目主页。"
   },
   "join": {
     "title": "参与项目",
-    "description": "无论是否会写代码，都可以从感兴趣的项目开始。",
+    "description": "反馈、文档或代码，每一点参与都会让项目变得更好。",
     "cards": [
       {
-        "title": "反馈问题",
-        "text": "在项目的 Issues 中写下使用环境、操作步骤和预期结果，帮助我们复现问题。"
+        "title": "问题反馈",
+        "text": "遇到异常或有功能建议，欢迎在对应仓库的 Issues 中说明情况。"
       },
       {
-        "title": "完善文档",
-        "text": "补充安装步骤、示例或常见问题，让下一位使用者少走弯路。"
+        "title": "文档完善",
+        "text": "发现说明有遗漏或表述不清的地方，欢迎直接补充修订。"
       },
       {
-        "title": "贡献代码",
-        "text": "挑选一个待解决的问题，和维护者讨论方案后，提交 Pull Request。"
+        "title": "代码贡献",
+        "text": "欢迎通过 Pull Request 提交修复或新功能，较大改动可先在 Issue 中沟通。"
       }
     ],
-    "qqLabel": "QQ 群号",
+    "qqLabel": "QQ 群",
     "copyButton": "复制群号",
     "joinButton": "加入 QQ 群"
   }

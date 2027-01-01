@@ -26,9 +26,15 @@ function showToast(msg) {
 
 /* ---------- 深浅色主题切换 ---------- */
 const THEME_KEY = "neko-theme";
+const THEME_COLORS = { dark: "#111520", light: "#faf8f4" };
 let themeTimer = null;
 
-function applyTheme(theme, animate = true) {
+function syncThemeColor(theme) {
+  const meta = $('meta[name="theme-color"]');
+  if (meta && THEME_COLORS[theme]) meta.setAttribute("content", THEME_COLORS[theme]);
+}
+
+function applyTheme(theme, animate = true, persist = true) {
   const root = document.documentElement;
   if (animate && !reduceMotion) {
     root.classList.add("theme-anim");
@@ -36,23 +42,27 @@ function applyTheme(theme, animate = true) {
     themeTimer = setTimeout(() => root.classList.remove("theme-anim"), 500);
   }
   root.setAttribute("data-bs-theme", theme);
-  try { localStorage.setItem(THEME_KEY, theme); } catch { /* 隐私模式下忽略 */ }
+  syncThemeColor(theme);
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, theme); } catch { /* 隐私模式下忽略 */ }
+  }
 }
 
 function initTheme() {
+  syncThemeColor(document.documentElement.getAttribute("data-bs-theme"));
   $("#theme-toggle").addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    showToast(next === "dark" ? "已切换到深色模式" : "已切换到浅色模式");
+    applyTheme(next, true, true);
+    showToast(next === "dark" ? "已切换为深色模式" : "已切换为浅色模式");
   });
-  // 用户未手动选择过主题时，跟随系统变化
-  let saved = null;
-  try { saved = localStorage.getItem(THEME_KEY); } catch { /* 忽略 */ }
-  if (!saved) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
-      applyTheme(e.matches ? "dark" : "light");
-    });
-  }
+  // 用户未手动选择过主题时，持续跟随系统变化（不写入 localStorage）
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch { /* 忽略 */ }
+    if (saved !== "light" && saved !== "dark") {
+      applyTheme(e.matches ? "dark" : "light", true, false);
+    }
+  });
 }
 
 /* ---------- 站点配置（data/config.json） ---------- */
@@ -131,8 +141,9 @@ function applyConfig(cfg) {
   const nameReady = applyNameConfig(cfg);
   applyContacts(cfg);
   if (cfg.studioName) {
-    document.title = `${cfg.studioName} 工作室 · 开源项目与参与指南`;
+    document.title = cfg.slogan ? `${cfg.studioName} · ${cfg.slogan}` : cfg.studioName;
     $(".brand").setAttribute("aria-label", `${cfg.studioName} 首页`);
+    $(".footer-brand")?.setAttribute("aria-label", `${cfg.studioName} 回到顶部`);
   }
 
   // 背景图路径与遮罩强度（首页 / 其它页分开可调，0~1）
@@ -209,9 +220,10 @@ function setActive(id) {
 
 function updateActive() {
   // 竖屏可能同时容纳多个区块。聚焦区块的标题仍在屏内时，不让中点覆盖锚点。
-  const focused = document.activeElement.closest("main > section");
-  if (focused) {
-    const title = focused.querySelector("h1, h2").getBoundingClientRect();
+  const focused = document.activeElement?.closest("main > section");
+  const heading = focused?.querySelector("h1, h2");
+  if (heading) {
+    const title = heading.getBoundingClientRect();
     if (title.bottom > topbar.offsetHeight && title.top < window.innerHeight) {
       setActive(focused.id);
       return;
@@ -259,9 +271,11 @@ function initParallax() {
     ticking = false;
   }
 
-  window.addEventListener("scroll", () => {
+  const schedule = () => {
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
-  }, { passive: true });
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
   frame();
 }
 
@@ -410,7 +424,7 @@ function initCopy() {
   $("#copy-qq").addEventListener("click", async () => {
     const text = $("#qq-number").textContent.trim();
     const ok = await copyText(text);
-    showToast(ok ? "QQ 群号已复制到剪贴板" : "复制失败，请手动复制");
+    showToast(ok ? "群号已复制到剪贴板" : "复制失败，请手动复制");
   });
 }
 

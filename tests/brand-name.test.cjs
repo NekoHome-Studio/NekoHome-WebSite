@@ -324,3 +324,41 @@ test("renderBrandName: svg 解析失败时退回文字", async () => {
     assert.strictEqual(el.children.length, 0);
   });
 });
+
+test("renderBrandName: 同一 SVG 并发渲染只发一次 fetch 且各自生成独立 id 前缀", async () => {
+  const prevDoc = global.document;
+  const prevParser = global.DOMParser;
+  const prevFetch = global.fetch;
+  const doc = makeFakeDocument();
+  const parsed = [];
+  let fetchCount = 0;
+  global.document = doc;
+  global.DOMParser = class {
+    parseFromString(text) {
+      parsed.push(text);
+      return { documentElement: makeFakeElement("svg") };
+    }
+  };
+  global.fetch = async () => {
+    fetchCount++;
+    return { ok: true, status: 200, text: async () => '<svg><filter id="glow"/><g filter="url(#glow)"/></svg>' };
+  };
+  try {
+    const a = doc.createElement("span");
+    const b = doc.createElement("span");
+    const c = doc.createElement("h1");
+    await Promise.all([
+      renderBrandName(a, { kind: "svg", src: "assets/shared.svg", alt: "NekoHome", height: 28 }, "NekoHome"),
+      renderBrandName(b, { kind: "svg", src: "assets/shared.svg", alt: "NekoHome", height: 38 }, "NekoHome"),
+      renderBrandName(c, { kind: "svg", src: "assets/shared.svg", alt: "NekoHome", height: null }, "NekoHome")
+    ]);
+    assert.strictEqual(fetchCount, 1);
+    assert.strictEqual(parsed.length, 3);
+    const ids = parsed.map(text => text.match(/id="([^"]+)"/)[1]);
+    assert.strictEqual(new Set(ids).size, 3);
+  } finally {
+    global.document = prevDoc;
+    global.DOMParser = prevParser;
+    global.fetch = prevFetch;
+  }
+});

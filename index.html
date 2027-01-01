@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NekoHome 工作室 · 开源项目与参与指南</title>
-  <meta name="description" content="了解 NekoHome 工作室的开源项目，查看源代码、技术栈与最近更新，参与问题反馈、文档完善和代码贡献。" />
+  <title>NekoHome · 从一个念头开始</title>
+  <meta name="description" content="NekoHome 独立开源工作室。查看我们公开维护的 Web 应用与工具，或参与问题反馈、文档完善与代码贡献。" />
   <meta name="author" content="NekoHome" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="./" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="NekoHome 工作室 · 开源项目与参与指南" />
-  <meta name="twitter:description" content="浏览工作室的开源项目和最近更新，了解如何反馈问题、完善文档或贡献代码。" />
+  <meta name="twitter:title" content="NekoHome · 从一个念头开始" />
+  <meta name="twitter:description" content="NekoHome 独立开源工作室，公开维护中的 Web 应用与日常工具。" />
   <meta name="theme-color" content="#111520" />
   <!-- 尽早设置主题；禁用本地存储时仍可跟随系统 -->
   <script>
@@ -21,10 +21,11 @@
         t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       document.documentElement.setAttribute('data-bs-theme', t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t === 'dark' ? '#111520' : '#faf8f4');
     })();
   </script>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="preload" href="assets/fonts/manrope-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -60,14 +61,14 @@
     <section class="hero" id="home" tabindex="-1" aria-labelledby="home-title">
       <div class="hero-stage">
         <div class="hero-inner">
-          <p class="hero-eyebrow" data-cfg="heroTags">独立 · 开源 · 创造</p>
+          <p class="hero-eyebrow" data-cfg="heroTags">独立开源工作室</p>
           <h1 class="hero-title" id="home-title" data-cfg="studioName" data-hero-name="brandName">NekoHome</h1>
-          <p class="hero-slogan" data-cfg="slogan">把灵感，做成作品</p>
+          <p class="hero-slogan" data-cfg="slogan">从一个念头开始</p>
         </div>
         <!-- CTA 放在动画区域之外，滚动时保持稳定可点 -->
         <div class="hero-actions">
-          <a class="btn-primary" href="#products">看看作品</a>
-          <a class="link-quiet" href="#about">了解我们</a>
+          <a class="btn-primary" href="#products">查看项目</a>
+          <a class="link-quiet" href="#about">关于我们</a>
         </div>
       </div>
       <a class="scroll-hint" href="#about">
@@ -83,7 +84,7 @@
             <article>
               <h2 class="panel-title" id="about-title" data-cfg="about.title">关于我们</h2>
               <div class="about-text" data-cfg-list="about.paragraphs">
-                <p>NekoHome 是一个开源工作室。我们从日常使用中遇到的小问题出发，设计界面，编写代码，做出自己也愿意每天使用的工具。</p>
+                <p>NekoHome 是一个独立开源工作室。我们留意日常使用中的细节，把想法做成干净、顺手的 Web 应用与工具。</p>
               </div>
               <ul class="about-tags" data-cfg-tags="about.tags"></ul>
             </article>
@@ -100,8 +101,8 @@
     <section class="panel" id="products" tabindex="-1" aria-labelledby="products-title">
       <div class="panel-inner container-xl">
         <div class="section-heading reveal">
-          <h2 class="panel-title" id="products-title" data-cfg="products.title">开源作品</h2>
-          <p class="panel-sub" data-cfg="products.description">在 GitHub 查看源代码和更新记录，或前往项目主页试用。</p>
+          <h2 class="panel-title" id="products-title" data-cfg="products.title">开源项目</h2>
+          <p class="panel-sub" data-cfg="products.description">公开维护中的项目，可在 GitHub 查看源码与更新，或直接访问项目主页。</p>
         </div>
         <div class="repo-grid row g-4" id="repo-grid" aria-live="polite"></div>
       </div>
@@ -111,15 +112,15 @@
       <div class="panel-inner container-xl">
         <div class="section-heading reveal">
           <h2 class="panel-title" id="join-title" data-cfg="join.title">参与项目</h2>
-          <p class="panel-sub" data-cfg="join.description">无论是否会写代码，都可以从感兴趣的项目开始。</p>
+          <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，每一点参与都会让项目变得更好。</p>
         </div>
         <div class="join-grid row g-4" id="join-cards"></div>
         <nav class="social-links" id="social-links" aria-label="工作室社交链接">
-          <a class="btn-ghost" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">GitHub 组织主页</a>
+          <a class="btn-ghost" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
         </nav>
         <div class="qq-card reveal" style="--d: .15s" hidden>
           <div class="qq-info">
-            <span class="qq-label" data-cfg="join.qqLabel">QQ 群号</span>
+            <span class="qq-label" data-cfg="join.qqLabel">QQ 群</span>
             <code class="qq-number" id="qq-number"></code>
           </div>
           <div class="qq-actions">
@@ -134,7 +135,7 @@
 
   <footer class="footer">
     <div class="footer-inner container-xl">
-      <a class="footer-brand" href="#home">
+      <a class="footer-brand" href="#home" aria-label="NekoHome 回到顶部">
         <span class="footer-name" data-name-cfg="footerName">NekoHome</span>
       </a>
       <nav class="footer-nav" aria-label="页脚导航">
@@ -152,7 +153,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="vendor/lenis/lenis.min.js"></script>
   <script src="js/brand-name.js"></script>
   <script src="js/site-data.js"></script>

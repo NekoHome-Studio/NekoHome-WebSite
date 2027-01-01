@@ -17,7 +17,7 @@
 
 ## 本地运行
 
-在项目根目录启动静态服务器（不能直接双击 `file://` 打开站点）。首次预览无需复制配置：
+在项目根目录启动静态服务器（不能直接双击 `file://` 打开站点）：
 
 ```bash
 # 任选一种
@@ -29,22 +29,13 @@ npx serve .
 
 ## 自定义配置
 
-站点配置和作品列表分别优先读取 `data/config.json`、`data/repos.json`。文件缺失（HTTP 404）时，自动读取同目录对应的 `.example.json`。其他 HTTP 错误和 JSON 格式错误不会被示例掩盖。静态服务器应对缺失的 JSON 返回 404，不要重写成 HTML 首页。
-
-要自定义时，只复制尚未创建的文件，例如：
-
-```bash
-cp -n data/config.example.json data/config.json
-cp -n data/repos.example.json data/repos.json
-```
-
-这两个本地文件被 Git 忽略，自定义部署时需单独上传。**所有部署到静态站点的 JSON 都对访客公开**，不要放入令牌或其他秘密。
+站点配置和作品列表分别读取 `data/config.json`、`data/repos.json`（若某文件返回 HTTP 404，会尝试回退同目录的 `.example.json`；其他 HTTP 错误和 JSON 格式错误不会被掩盖）。**所有部署到静态站点的 JSON 都对访客公开**，不要放入令牌或其他秘密。
 
 
 | 文件 | 内容 |
 | --- | --- |
-| `data/config.json` / `data/config.example.json` | 工作室信息、社交链接、字号、版权、QQ/ICP 和滚动参数 |
-| `data/repos.json` / `data/repos.example.json` | 仓库链接数组，例如 `["https://github.com/NekoHome-Studio/NekoHome-WebSite"]` |
+| `data/config.json` | 工作室信息、社交链接、字号、版权、QQ/ICP 和滚动参数 |
+| `data/repos.json` | 仓库链接数组，例如 `["https://github.com/NekoHome-Studio/NekoHome-WebSite"]` |
 | `assets/logo-title.svg` | 顶栏 / 页脚 / 首页主标题字标（SVG 内联，自适应深浅主题） |
 | `assets/favicon.ico` | 浏览器标签页图标 |
 | `assets/about.webp` | 关于页 4:3 形象图（可替换为照片/插画） |
@@ -89,7 +80,7 @@ cp -n data/repos.example.json data/repos.json
 
 ## 技术说明
 
-- Bootstrap 5.3（本地 `vendor/`，仅使用网格与少量工具类）+ 原生 CSS/JS，无构建步骤
+- Bootstrap 5.3 CSS（本地 `vendor/bootstrap/bootstrap.min.css`，仅使用网格与少量工具类，不引入 Bootstrap JS）+ 原生 CSS/JS，无构建步骤
 - 深浅主题基于 `data-bs-theme` + CSS 变量切换
 - GitHub API 匿名请求通常限 60 次/小时/IP。同一页面合并重复请求，同源 `localStorage` 按仓库缓存成功结果 10 分钟。到期后下次打开才重新请求；遇到限流或网络中断时会标出上次缓存。禁用存储时仍可请求，不保证跨刷新复用。不同端口、浏览器和访客不共享缓存。
 - `index.html` 静态提供标题、描述、作者、robots、Twitter Card 和相对路径 canonical（`./`）。部署到固定域名后，可将 canonical 改为正式绝对 URL。
@@ -120,13 +111,13 @@ node scripts/check-browser.cjs
 ├── tests/              # 数据加载、缓存、名称解析与渲染（node --test）
 ├── scripts/check-browser.cjs  # 可选的浏览器自测
 ├── data/
-│   ├── config.example.json  # 默认站点配置
-│   └── repos.example.json   # 默认仓库列表
+│   ├── config.json     # 站点配置
+│   └── repos.json      # 仓库列表
 ├── assets/
 │   ├── fonts/          # Manrope latin 600 WOFF2 + SIL OFL 1.1 许可证
-│   └── …               # Logo / 形象图占位 / 背景图 webp
+│   └── …               # 字标 SVG / favicon / 形象图 / 背景图
 └── vendor/
-    ├── bootstrap/      # Bootstrap 5.3.3 本地副本
+    ├── bootstrap/      # Bootstrap 5.3.3 CSS 本地副本
     └── lenis/          # Lenis 惯性平滑滚动本地副本
 ```
 

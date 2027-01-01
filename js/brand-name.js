@@ -131,11 +131,18 @@
       return;
     }
     const prefix = "neko-name-" + (++svgSeq);
-    return fetch(resolved.src, { cache: "no-cache" })
-      .then(res => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.text();
-      })
+    const src = resolved.src;
+    let pending = pendingSvg.get(src);
+    if (!pending) {
+      pending = fetch(src, { cache: "no-cache" })
+        .then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .finally(() => pendingSvg.delete(src));
+      pendingSvg.set(src, pending);
+    }
+    return pending
       .then(text => {
         const doc = new DOMParser().parseFromString(prefixSvgIds(text, prefix), "image/svg+xml");
         const svg = doc && doc.documentElement;
@@ -158,6 +165,7 @@
   }
 
   let svgSeq = 0; // 同一页面内多次内联时的 id 前缀序号
+  const pendingSvg = new Map(); // 合并同一 SVG 的并发请求
 
   // Node 环境下仅导出纯函数（CommonJS），不触碰 DOM
   if (typeof module !== "undefined" && module.exports) {

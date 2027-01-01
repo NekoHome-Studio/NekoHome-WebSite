@@ -329,7 +329,7 @@ a:focus-visible, button:focus-visible {
 }
 .hero-title {
   font-family: "Manrope", var(--font);
-  font-size: var(--hero-title-size, clamp(44px, 10vw, 128px));
+  font-size: var(--hero-title-size, clamp(44px, 10vw, 100px));
   font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.12;
@@ -640,7 +640,7 @@ a:focus-visible, button:focus-visible {
 .footer-icp a {
   align-self: flex-end; /* flex item 默认拉伸占满整行，收缩到文字实际宽度 */
 }
-.footer-icp a:hover { color: var(--muted); }
+.footer-icp a:hover { color: var(--text); }
 
 /* ---------- Toast 提示 ---------- */
 .toast {
@@ -648,6 +648,8 @@ a:focus-visible, button:focus-visible {
   left: 50%;
   bottom: 36px;
   z-index: 200;
+  max-width: calc(100vw - 32px);
+  text-align: center;
   transform: translate(-50%, 16px);
   background: var(--toast-bg);
   color: #ebe9e4;

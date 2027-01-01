@@ -7,12 +7,14 @@ const vm = require("node:vm");
 const source = require.resolve("../js/site-data.js");
 const { loadJson, httpUrl, fetchRepo } = require(source);
 
-test("新部署默认使用 SVG 字标并预留顶栏和页脚尺寸", () => {
-  const config = JSON.parse(fs.readFileSync(require.resolve("../data/config.example.json"), "utf8"));
+test("默认站点配置使用 SVG 字标并预留顶栏和页脚尺寸", () => {
+  const config = JSON.parse(fs.readFileSync(require.resolve("../data/config.json"), "utf8"));
+  const repos = JSON.parse(fs.readFileSync(require.resolve("../data/repos.json"), "utf8"));
   const expected = "assets/logo-title.svg";
   assert.deepEqual(config.brandName, { image: expected, alt: "NekoHome", width: 136, height: 28 });
   assert.deepEqual(config.footerName, { image: expected, alt: "NekoHome", width: 184, height: 38 });
   assert.ok(fs.existsSync(require.resolve("../" + expected)));
+  assert.ok(Array.isArray(repos) && repos.length > 0);
 });
 
 test("提供可直接加载的浏览器脚本与相同的 CommonJS 接口", () => {

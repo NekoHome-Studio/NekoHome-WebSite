@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { chromium } = require("playwright-core");
 const root = path.resolve(__dirname, "..");
-const config = require("../data/config.example.json");
+const config = require("../data/config.json");
 const repo = {
   full_name: "NekoHome-Studio/NekoHome-WebSite", description: "工作室网站",
   html_url: "https://github.com/NekoHome-Studio/NekoHome-WebSite",
@@ -22,12 +22,9 @@ async function check(browser) {
     requests++;
     return route.fulfill({ json: repo, headers: { "access-control-allow-origin": "*" } });
   });
-  // 模拟全新克隆，不依赖测试者的私有配置。
+  // 读取本地仓库文件，避免依赖外网。
   await page.route("https://neko.test/**", route => {
     const url = new URL(route.request().url());
-    if (["/data/config.json", "/data/repos.json"].includes(url.pathname)) {
-      return route.fulfill({ status: 404 });
-    }
     return route.fulfill({ path: path.join(root, url.pathname === "/" ? "index.html" : url.pathname) });
   });
   await page.goto("https://neko.test/");
@@ -38,8 +35,8 @@ async function check(browser) {
   assert.equal(await grid.locator("time").getAttribute("datetime"), repo.updated_at);
   assert.equal(await grid.getByRole("link", { name: /主页/ }).getAttribute("href"), repo.homepage);
   assert.equal(await page.locator("#social-links a").first().getAttribute("href"), "https://github.com/NekoHome-Studio");
-  assert.equal(await page.locator(".qq-card").isVisible(), false);
-  assert.equal(await page.locator("#icp-link").isVisible(), false);
+  assert.equal(await page.locator(".qq-card").isVisible(), Boolean(config.qqGroup || config.qqJoinUrl));
+  assert.equal(await page.locator("#icp-link").isVisible(), Boolean(config.icp));
   assert.equal(await page.locator("img:not([width][height][loading])").count(), 0);
   for (const image of await page.locator("img").all()) {
     await image.scrollIntoViewIfNeeded();
@@ -48,7 +45,7 @@ async function check(browser) {
       return el.naturalWidth === Number(el.getAttribute("width")) && el.naturalHeight === Number(el.getAttribute("height"));
     }), await image.getAttribute("src"));
   }
-  assert.match(await page.title(), /NekoHome.+开源/);
+  assert.match(await page.title(), /NekoHome/);
   assert.equal(requests, 1);
   await page.reload();
   await grid.locator("time").waitFor();
@@ -100,13 +97,14 @@ async function check(browser) {
   }
 
   await page.route("https://neko.test/data/config.json", route => route.fulfill({ json: {
-    ...config, qqGroup: "12345", socialLinks: [
+    ...config, qqGroup: "12345", qqJoinUrl: "", icp: "", socialLinks: [
       { label: "博客", url: "https://blog.example.org" }, { label: "无效", url: "javascript:void(0)" }
     ]
   } }));
   await page.reload();
   await page.locator("#copy-qq").waitFor();
   assert.equal(await page.locator("#qq-join").isVisible(), false);
+  assert.equal(await page.locator("#icp-link").isVisible(), false);
   assert.deepEqual(await page.locator("#social-links a").allTextContents(), ["博客"]);
   await page.addInitScript(() => Object.defineProperty(window, "localStorage", {
     get() { throw new DOMException("blocked", "SecurityError"); }
@@ -127,7 +125,7 @@ async function check(browser) {
   assert.equal(await page.locator(":focus").textContent(), "博客");
   assert.notEqual(await page.locator(":focus").evaluate(el => getComputedStyle(el).outlineStyle), "none");
   assert.deepEqual(errors, []);
-  console.log("通过：示例回退、仓库数据与缓存、社交配置、图片、11 种断点视口及平板竖屏、键盘与减少动效。");
+  console.log("通过：配置加载、仓库数据与缓存、社交配置、图片、11 种断点视口及平板竖屏、键盘与减少动效。");
 }
 
 (async () => {
