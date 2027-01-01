@@ -111,26 +111,21 @@
 
     <section class="panel" id="join" tabindex="-1" aria-labelledby="join-title">
       <div class="panel-inner container-xl">
-        <div class="section-header reveal">
-          <div class="section-heading">
-            <h2 class="panel-title" id="join-title" data-cfg="join.title">参与与交流</h2>
-            <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。</p>
-          </div>
-          <nav class="social-links" id="social-links" aria-label="工作室社交链接">
-            <a class="btn-ghost" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
-          </nav>
+        <div class="section-heading reveal">
+          <h2 class="panel-title" id="join-title" data-cfg="join.title">参与与交流</h2>
+          <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。</p>
         </div>
-        <div class="qq-card reveal" style="--d: .08s" hidden>
-          <div class="qq-info">
-            <span class="qq-label" data-cfg="join.qqLabel">QQ 群</span>
-            <code class="qq-number" id="qq-number"></code>
-          </div>
-          <div class="qq-actions">
-            <button class="btn-ghost" id="copy-qq" type="button" data-cfg="join.copyButton">复制群号</button>
-            <a class="btn-primary" id="qq-join" target="_blank" rel="noopener noreferrer" data-cfg="join.joinButton">加入 QQ 群</a>
-          </div>
-          <p class="qq-tip" data-cfg="join.qqTip" hidden></p>
-        </div>
+        <ul class="contact-list reveal" id="contact-list" style="--d: .08s" aria-label="参与与联系方式">
+          <li class="contact-item">
+            <div class="contact-main">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">NekoHome-Studio</span>
+            </div>
+            <div class="contact-actions">
+              <a class="btn-ghost btn-sm" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">访问主页 ↗</a>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   </main>

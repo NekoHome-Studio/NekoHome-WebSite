@@ -21,11 +21,21 @@
     "wheelMultiplier": 1,
     "anchorDuration": 1.15
   },
-  "socialLinks": [
-    { "label": "GitHub 主页", "url": "https://github.com/NekoHome-Studio" }
+  "contacts": [
+    {
+      "label": "GitHub",
+      "value": "NekoHome-Studio",
+      "url": "https://github.com/NekoHome-Studio",
+      "action": "访问主页"
+    },
+    {
+      "label": "QQ 群",
+      "value": "1061239204",
+      "copy": "1061239204",
+      "url": "https://qm.qq.com/q/V5EGhg15S0",
+      "action": "加入群聊"
+    }
   ],
-  "qqGroup": "1061239204",
-  "qqJoinUrl": "https://qm.qq.com/q/V5EGhg15S0",
   "icp": "赣ICP备2026021245号-1",
   "about": {
     "title": "关于我们",
@@ -41,9 +51,6 @@
   },
   "join": {
     "title": "参与与交流",
-    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。",
-    "qqLabel": "QQ 群",
-    "copyButton": "复制群号",
-    "joinButton": "加入 QQ 群"
+    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。"
   }
 }

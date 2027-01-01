@@ -69,31 +69,75 @@ function initTheme() {
 const { loadJson, fetchRepo, httpUrl } = window.NekoData;
 
 function applyContacts(cfg) {
-  const links = $("#social-links");
-  links.replaceChildren();
-  if (Array.isArray(cfg.socialLinks)) {
-    for (const item of cfg.socialLinks) {
-      const url = httpUrl(item?.url);
-      if (!url || typeof item.label !== "string" || !item.label.trim()) continue;
-      const a = document.createElement("a");
-      a.className = "btn-ghost";
-      a.href = url;
-      a.textContent = item.label.trim();
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      links.append(a);
-    }
-  }
-  links.hidden = !links.childElementCount;
+  const list = $("#contact-list");
+  if (list) {
+    list.replaceChildren();
+    const contacts = Array.isArray(cfg.contacts) ? cfg.contacts : [];
+    for (const item of contacts) {
+      if (!item || typeof item !== "object") continue;
+      const label = typeof item.label === "string" ? item.label.trim() : "";
+      const value = typeof item.value === "string" ? item.value.trim() : "";
+      const copy = typeof item.copy === "string" ? item.copy.trim() : "";
+      const copyLabel = typeof item.copyLabel === "string" && item.copyLabel.trim() ? item.copyLabel.trim() : "复制";
+      const url = httpUrl(item.url);
+      const action = typeof item.action === "string" && item.action.trim() ? item.action.trim() : "前往访问";
+      const note = typeof item.note === "string" ? item.note.trim() : "";
+      if (!label && !value) continue;
+      if (!url && !value && !copy) continue;
 
-  const group = String(cfg.qqGroup ?? "").trim();
-  const url = httpUrl(cfg.qqJoinUrl);
-  $(".qq-card").hidden = !group && !url;
-  $(".qq-info").hidden = $("#copy-qq").hidden = !group;
-  $("#qq-number").textContent = group;
-  $("#qq-join").hidden = !url;
-  if (url) $("#qq-join").href = url;
-  $(".qq-tip").hidden = !$(".qq-tip").textContent.trim();
+      const li = document.createElement("li");
+      li.className = "contact-item";
+
+      const main = document.createElement("div");
+      main.className = "contact-main";
+      if (label) {
+        const s = document.createElement("span");
+        s.className = "contact-label";
+        s.textContent = label;
+        main.append(s);
+      }
+      if (value) {
+        const v = document.createElement("span");
+        v.className = "contact-value";
+        v.textContent = value;
+        main.append(v);
+      }
+      if (note) {
+        const p = document.createElement("p");
+        p.className = "contact-note";
+        p.textContent = note;
+        main.append(p);
+      }
+      li.append(main);
+
+      if (copy || url) {
+        const actions = document.createElement("div");
+        actions.className = "contact-actions";
+        if (copy) {
+          const btn = document.createElement("button");
+          btn.className = "btn-ghost btn-sm";
+          btn.type = "button";
+          btn.dataset.copy = copy;
+          btn.dataset.copyName = label || "内容";
+          btn.textContent = copyLabel;
+          actions.append(btn);
+        }
+        if (url) {
+          const a = document.createElement("a");
+          a.className = item.primary ? "btn-primary btn-sm" : "btn-ghost btn-sm";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${action} ↗`;
+          actions.append(a);
+        }
+        li.append(actions);
+      }
+
+      list.append(li);
+    }
+    list.hidden = !list.childElementCount;
+  }
 
   const icp = $("#icp-link");
   icp.textContent = String(cfg.icp ?? "").trim();
@@ -416,7 +460,7 @@ function initRepos() {
   loadRepos();
 }
 
-/* ---------- QQ 群号复制 ---------- */
+/* ---------- 通用内容复制 ---------- */
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -435,10 +479,14 @@ async function copyText(text) {
 }
 
 function initCopy() {
-  $("#copy-qq").addEventListener("click", async () => {
-    const text = $("#qq-number").textContent.trim();
+  const list = $("#contact-list");
+  if (!list) return;
+  list.addEventListener("click", async e => {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const text = btn.dataset.copy;
     const ok = await copyText(text);
-    showToast(ok ? "群号已复制到剪贴板" : "复制失败，请手动复制");
+    showToast(ok ? `${btn.dataset.copyName || "内容"}已复制到剪贴板` : "复制失败，请手动复制");
   });
 }
 

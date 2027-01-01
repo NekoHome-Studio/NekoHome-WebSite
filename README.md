@@ -4,16 +4,16 @@
 
 ## 功能特性
 
-- **首页**：左对齐极简大字工作室名（本地 Manrope 600 字体）+ 明确的「看看作品」入口；滚动时大字缩小、上移并渐隐（CTA 按钮在动画区域之外，保持稳定可点）；底部滚动提示；固定背景 + 微遮罩，滚动时被后续页面自然遮住
-- **关于**：左侧简介文字（无卡片盒），右侧 4:3 配图；标签为轻量纯文字（间隔号分隔，非胶囊）
-- **作品**：按配置顺序展示 GitHub 仓库名、简介、Star / Fork 数、主语言、话题、更新时间和项目主页。仓库和项目主页可分别通过键盘访问。
-- **加入**：参与方式、可配置的社交链接，以及可选的 QQ 群号复制和加群入口。
-- **页脚**：Logo + 可配置名称（文字 / 跟随工作室名 / 图片）、4 个页面跳转、ICP 备案号
-- **全局**：顶栏滑动指示器随当前页顺畅移动、各页面收敛的进场动画
+- **首页**：海报式底边落版，大字工作室名（支持 SVG 内联字标或本地 Manrope 600 字体）与操作入口位于画面下方，完整保留中上方的固定背景图；滚动时文字轻柔上移渐隐（CTA 按钮保持稳定可点）
+- **关于**：左侧简介文字（无卡片盒），右侧 3:2 形象图；标签为轻量纯文字（间隔号分隔，非胶囊）
+- **作品**：横向展陈目录，按配置顺序展示 GitHub 仓库名、简介、Star / Fork 数、主语言、话题、更新时间和项目主页；API 失败时保留重试与直达仓库入口
+- **参与与交流**：通用的 `contacts` 渠道清单，可自由配置任意社区链接、展示值、复制按钮和补充说明
+- **页脚**：三栏居中布局，含可配置名称（文字 / 跟随工作室名 / 图片）、4 个页面跳转与 ICP 备案号
+- **全局**：顶栏底部细线指示器随当前页顺畅移动、各页面收敛的进场动画
 - **滚动**：Lenis 惯性平滑滚动，内容驱动、无整屏吸附；降级时回退原生平滑滚动
-- **主题**：暖白（墨色文字）/ 炭灰双主题，克制的蓝色点缀，深浅色切换（顶栏按钮），默认跟随系统，选择记忆在 localStorage
-- **背景**：固定背景图（`assets/background.webp`，由 ffmpeg 自 jpg 转换）+ 微遮罩；首页另有一层极淡的细线网格（间距 64px、线透明度 .06、径向渐隐、不拦截点击）；无光晕、无玻璃拟态、无渐变文字
-- **字体**：首页主标题使用本地托管的 Manrope SemiBold（latin 子集 WOFF2，来自官方 Google Fonts 分发，SIL OFL 1.1 许可证文本见 `assets/fonts/OFL.txt`），无远程运行时依赖
+- **主题**：天青瓷双主题（纯净月白 / 深靛墨实底 + 天青点缀），顶栏正圆按钮切换，默认跟随系统，选择记忆在 localStorage；首屏夜景区域始终保持浅色前景确保对比度
+- **背景**：固定背景图（`assets/background.webp`，由 ffmpeg 自 jpg 转换）+ 柔和上下渐层遮罩；正文画布默认完全不透明实底，无光晕、无玻璃拟态、无渐变文字
+- **字体**：首页主标题备用本地托管的 Manrope SemiBold（latin 子集 WOFF2，来自官方 Google Fonts 分发，SIL OFL 1.1 许可证文本见 `assets/fonts/OFL.txt`），无远程运行时依赖
 
 ## 本地运行
 
@@ -34,11 +34,11 @@ npx serve .
 
 | 文件 | 内容 |
 | --- | --- |
-| `data/config.json` | 工作室信息、社交链接、字号、版权、QQ/ICP 和滚动参数 |
+| `data/config.json` | 工作室信息、联系渠道、字号、版权、ICP 和滚动参数 |
 | `data/repos.json` | 仓库链接数组，例如 `["https://github.com/NekoHome-Studio/NekoHome-WebSite"]` |
 | `assets/logo-title.svg` | 顶栏 / 页脚 / 首页主标题字标（SVG 内联，自适应深浅主题） |
 | `assets/favicon.ico` | 浏览器标签页图标 |
-| `assets/about.webp` | 关于页 4:3 形象图（可替换为照片/插画） |
+| `assets/about.webp` | 关于页 3:2 形象图（可替换为照片/插画） |
 | `assets/background.webp` | 首页固定背景图（可替换） |
 
 ### config.json 字段说明
@@ -51,29 +51,28 @@ npx serve .
 | `copyright` | 版权文本模板，`{year}` 和 `{name}` 会自动替换为当前年份与工作室名 |
 | `about.title` / `about.paragraphs` / `about.tags` | 关于页标题、段落数组和标签数组 |
 | `products.title` / `products.description` | 作品区标题与说明 |
-| `join.title` / `join.description` | 参与区标题与说明 |
-| `socialLinks` | 按顺序显示 `{ "label": "链接名", "url": "https://…" }`，只接受绝对 HTTP(S) 地址；空数组隐藏入口 |
-| `qqGroup` / `qqJoinUrl` / `icp` | 群号与复制按钮、加群链接、备案号分别按需显示；留空不展示 |
+| `join.title` / `join.description` | 参与与交流区标题与说明 |
+| `contacts[]` | 通用联系与社区渠道数组，每项支持 `label`（名称）、`value`（展示值，等宽字体）、`copy`（待复制文本）、`copyLabel`（复制按钮文案，默认「复制」）、`url`（绝对 HTTP(S) 地址）、`action`（外链按钮文案，默认「前往访问」）、`note`（补充说明）、`primary`（是否使用主按钮样式）；空数组隐藏列表 |
+| `icp` | 备案号，留空不展示 |
 | `background` | 首页固定背景图路径 |
-| `mask.hero` / `mask.panel` | 首页遮罩强度（0~1，默认 0.35）/ 其它页面背景强度（0~1，默认 0.7，即 70% 半透明） |
-| `aboutImage` | 关于页 4:3 形象图路径 |
+| `mask.hero` / `mask.panel` | 首页遮罩强度（0~1，默认 0.35）/ 其它页面底板不透明度（0~1，默认 1） |
+| `aboutImage` | 关于页 3:2 形象图路径 |
 | `scroll.lerp` | 惯性系数（0~1，越小越"糯"，默认 0.1） |
 | `scroll.wheelMultiplier` | 滚轮速度倍率 |
 | `scroll.anchorDuration` | 导航锚点跳转动画时长（秒） |
-| `join.cards[]` | 加入页理由条目，每项仅 `title` + `text` 两个字段 |
 
 > SVG 名称的书写约定：内联后它属于页面 DOM，颜色请用页面变量（`.fg { fill: var(--text) }`、`.accent { fill: var(--accent) }`）或 `currentColor`，深色/浅色主题切换会自动生效；若在 `<img>` 里引用 SVG，CSS 变量进不去，只会使用兜底色。跨域 SVG 需要对方允许 CORS，否则自动退回文字。
 
 字标可同时设置正整数 `width` 和 `height` 预留宽高比。当前默认字标是 [logo-title.svg](assets/logo-title.svg)。自行更换字标时同步更新 `brandName` 和 `footerName` 的图片路径与尺寸。
 
-社交链接示例（后两项仅示范格式，发布前换成真实地址或移除）：
+联系与社区渠道示例：
 
 ```json
 {
-  "socialLinks": [
-    { "label": "GitHub 组织主页", "url": "https://github.com/NekoHome-Studio" },
-    { "label": "哔哩哔哩", "url": "https://space.bilibili.com/你的UID" },
-    { "label": "博客", "url": "https://blog.example.org/" }
+  "contacts": [
+    { "label": "GitHub", "value": "NekoHome-Studio", "url": "https://github.com/NekoHome-Studio", "action": "访问主页" },
+    { "label": "QQ 群", "value": "1061239204", "copy": "1061239204", "url": "https://qm.qq.com/q/V5EGhg15S0", "action": "加入群聊" },
+    { "label": "邮箱", "value": "hi@nekohome.dev", "copy": "hi@nekohome.dev" }
   ]
 }
 ```
@@ -84,7 +83,7 @@ npx serve .
 - 深浅主题基于 `data-bs-theme` + CSS 变量切换
 - GitHub API 匿名请求通常限 60 次/小时/IP。同一页面合并重复请求，同源 `localStorage` 按仓库缓存成功结果 10 分钟。到期后下次打开才重新请求；遇到限流或网络中断时会标出上次缓存。禁用存储时仍可请求，不保证跨刷新复用。不同端口、浏览器和访客不共享缓存。
 - `index.html` 静态提供标题、描述、作者、robots、Twitter Card 和相对路径 canonical（`./`）。部署到固定域名后，可将 canonical 改为正式绝对 URL。
-- 首页网格仅使用 CSS。支持 `prefers-reduced-motion`、首个 Tab 跳至正文、原生键盘锚点和当前导航状态朗读。
+- 支持 `prefers-reduced-motion`、首个 Tab 跳至正文、原生键盘锚点和当前导航状态朗读。
 
 ## 自测
 

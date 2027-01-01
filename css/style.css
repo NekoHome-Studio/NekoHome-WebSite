@@ -368,7 +368,7 @@ a:focus-visible, button:focus-visible {
   padding-bottom: 4px;
 }
 
-/* ---------- 通用页面（第 2/3/4 页，高不透明底遮住背景；高度由内容决定） ---------- */
+/* ---------- 通用页面（第 2/3/4 页，纯净实底画布；依靠留白而非密集横线分段） ---------- */
 .panel {
   position: relative;
   z-index: 1;
@@ -377,20 +377,15 @@ a:focus-visible, button:focus-visible {
   scroll-margin-top: var(--topbar-h);
   padding: clamp(64px, 7vw, 92px) clamp(16px, 4vw, 48px);
   background: var(--panel);
-  border-top: 1px solid var(--line);
-  transition: background .5s ease, border-color .5s ease;
+  transition: background .5s ease;
+}
+.panel + .panel {
+  padding-top: clamp(24px, 3vw, 36px);
 }
 
 .panel-inner { width: 100%; }
 
 /* 左对齐的页标题块（作品 / 加入共用），消除短尾孤字换行 */
-.section-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 32px;
-  flex-wrap: wrap;
-}
 .section-heading { max-width: 680px; }
 .section-heading .panel-sub { text-wrap: pretty; }
 
@@ -535,34 +530,52 @@ a:focus-visible, button:focus-visible {
 }
 .repo-error-actions .repo-link { font-size: 13px; }
 
-/* ---------- 第 4 页 · 参与与交流（直达社区入口，无冗余模板卡） ---------- */
-.social-links { display: flex; flex-wrap: wrap; gap: 12px; }
-.social-links a { max-width: 100%; overflow-wrap: anywhere; }
-
-/* QQ 群区（与标题块同宽对齐，直接排布） */
-.qq-card {
+/* ---------- 第 4 页 · 参与与交流（通用联系与社区清单，与作品目录同款细线体系） ---------- */
+.contact-list {
   margin-top: 32px;
-  padding-top: 26px;
   border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: row;
+}
+.contact-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-main {
+  display: flex;
   flex-wrap: wrap;
-  gap: 18px 28px;
+  align-items: baseline;
+  gap: 6px 18px;
+  min-width: 0;
 }
-.qq-info { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.qq-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.qq-label { color: var(--muted); font-size: 14px; }
-/* 群号仅保留等宽字体强调，不再套内层底色/边框 */
-.qq-number {
+.contact-label {
+  min-width: 72px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.contact-value {
   font-family: var(--font-mono);
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 700;
-  letter-spacing: .06em;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 600;
+  letter-spacing: .02em;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
-.qq-tip { width: 100%; color: var(--muted); font-size: 13px; margin: 0; }
+.contact-note {
+  width: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.contact-actions a { max-width: 100%; overflow-wrap: anywhere; }
 
 /* ---------- 按钮（克制微圆角，去胶囊模板感） ---------- */
 .btn-primary {
@@ -580,6 +593,7 @@ a:focus-visible, button:focus-visible {
   transition: background .3s ease;
 }
 .btn-primary:hover { background: var(--accent-strong); color: var(--button-text); }
+.btn-primary.btn-sm { padding: 7px 14px; font-size: 13px; }
 
 .btn-ghost {
   display: inline-flex;
@@ -683,12 +697,12 @@ a:focus-visible, button:focus-visible {
   .repo-card { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
   .repo-aside { align-items: flex-start; padding-top: 0; }
   .repo-foot { justify-content: flex-start; }
+  .contact-item { grid-template-columns: 1fr; gap: 12px; padding: 18px 0; }
+  .contact-label { min-width: 0; }
   .footer-inner { grid-template-columns: 1fr; justify-items: start; }
   .footer-brand, .footer-nav, .footer-icp { justify-self: start; }
   .footer-icp { text-align: left; }
   .footer-icp a { align-self: flex-start; }
-  .qq-card { flex-direction: column; align-items: flex-start; text-align: left; }
-  .qq-info, .qq-actions { justify-content: flex-start; }
 }
 @media (max-width: 599.98px) {
   /* 阶段 1：缩小顶栏字标与间距，保持横向导航 */

@@ -34,8 +34,8 @@ async function check(browser) {
   assert.match(await grid.innerText(), /website/);
   assert.equal(await grid.locator("time").getAttribute("datetime"), repo.updated_at);
   assert.equal(await grid.getByRole("link", { name: /主页/ }).getAttribute("href"), repo.homepage);
-  assert.equal(await page.locator("#social-links a").first().getAttribute("href"), "https://github.com/NekoHome-Studio");
-  assert.equal(await page.locator(".qq-card").isVisible(), Boolean(config.qqGroup || config.qqJoinUrl));
+  assert.equal(await page.locator("#contact-list a").first().getAttribute("href"), "https://github.com/NekoHome-Studio");
+  assert.equal(await page.locator("#contact-list .contact-item").count(), config.contacts.length);
   assert.equal(await page.locator("#icp-link").isVisible(), Boolean(config.icp));
   assert.equal(await page.locator("img:not([width][height][loading])").count(), 0);
   for (const image of await page.locator("img").all()) {
@@ -55,7 +55,7 @@ async function check(browser) {
     await page.setViewportSize({ width, height: 800 });
     const clipped = await page.evaluate(async () => {
       await document.fonts.ready;
-      const elements = document.querySelectorAll(".topbar a, button, .hero-title, .repo-card, .footer-brand, .footer-nav, #social-links a");
+      const elements = document.querySelectorAll(".topbar a, button, .hero-title, .repo-card, .contact-item, .footer-brand, .footer-nav, #contact-list a");
       return [...elements].filter(el => {
         const r = el.getBoundingClientRect();
         return r.width && (r.left < -1 || r.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 1 ||
@@ -97,15 +97,16 @@ async function check(browser) {
   }
 
   await page.route("https://neko.test/data/config.json", route => route.fulfill({ json: {
-    ...config, qqGroup: "12345", qqJoinUrl: "", icp: "", socialLinks: [
-      { label: "博客", url: "https://blog.example.org" }, { label: "无效", url: "javascript:void(0)" }
+    ...config, icp: "", contacts: [
+      { label: "博客", url: "https://blog.example.org", action: "访问博客" },
+      { label: "交流群", value: "12345", copy: "12345" },
+      { label: "无效", url: "javascript:void(0)" }
     ]
   } }));
   await page.reload();
-  await page.locator("#copy-qq").waitFor();
-  assert.equal(await page.locator("#qq-join").isVisible(), false);
+  await page.locator('[data-copy="12345"]').waitFor();
   assert.equal(await page.locator("#icp-link").isVisible(), false);
-  assert.deepEqual(await page.locator("#social-links a").allTextContents(), ["博客"]);
+  assert.deepEqual(await page.locator("#contact-list a").allTextContents(), ["访问博客 ↗"]);
   await page.addInitScript(() => Object.defineProperty(window, "localStorage", {
     get() { throw new DOMException("blocked", "SecurityError"); }
   }));
@@ -122,7 +123,7 @@ async function check(browser) {
   await page.keyboard.press("Enter");
   await page.waitForSelector("#join:focus");
   await page.keyboard.press("Tab");
-  assert.equal(await page.locator(":focus").textContent(), "博客");
+  assert.equal(await page.locator(":focus").textContent(), "访问博客 ↗");
   assert.notEqual(await page.locator(":focus").evaluate(el => getComputedStyle(el).outlineStyle), "none");
   assert.deepEqual(errors, []);
   console.log("通过：配置加载、仓库数据与缓存、社交配置、图片、11 种断点视口及平板竖屏、键盘与减少动效。");
