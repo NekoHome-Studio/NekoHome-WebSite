@@ -11,7 +11,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="NekoHome · 从一个念头开始" />
   <meta name="twitter:description" content="NekoHome 独立开源工作室，公开维护中的 Web 应用与日常工具。" />
-  <meta name="theme-color" content="#131618" />
+  <meta name="theme-color" content="#11151c" />
   <!-- 尽早设置主题；禁用本地存储时仍可跟随系统 -->
   <script>
     (function () {
@@ -22,7 +22,7 @@
       }
       document.documentElement.setAttribute('data-bs-theme', t);
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', t === 'dark' ? '#131618' : '#f7f9fa');
+      if (meta) meta.setAttribute('content', t === 'dark' ? '#11151c' : '#f6f7f8');
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo-stacked.svg" />
@@ -75,10 +75,6 @@
             <a class="link-quiet" href="#about">关于我们</a>
           </div>
         </div>
-        <a class="scroll-hint" href="#about">
-          <span>向下滚动</span>
-          <span class="scroll-hint-line"><i></i></span>
-        </a>
       </div>
     </section>
 
@@ -107,9 +103,9 @@
       <div class="panel-inner container-xl">
         <div class="section-heading reveal">
           <h2 class="panel-title" id="products-title" data-cfg="products.title">开源项目</h2>
-          <p class="panel-sub" data-cfg="products.description">公开维护中的项目，可在 GitHub 查看源码与更新，或直接访问项目主页。</p>
+          <p class="panel-sub" data-cfg="products.description">公开维护中的项目，可在 GitHub 查看源码与更新。</p>
         </div>
-        <div class="repo-grid row g-4" id="repo-grid" aria-live="polite"></div>
+        <div class="repo-list" id="repo-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -117,15 +113,14 @@
       <div class="panel-inner container-xl">
         <div class="section-header reveal">
           <div class="section-heading">
-            <h2 class="panel-title" id="join-title" data-cfg="join.title">参与项目</h2>
-            <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，每一点参与都会让项目变得更好。</p>
+            <h2 class="panel-title" id="join-title" data-cfg="join.title">参与与交流</h2>
+            <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。</p>
           </div>
           <nav class="social-links" id="social-links" aria-label="工作室社交链接">
             <a class="btn-ghost" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
           </nav>
         </div>
-        <div class="join-grid row g-4" id="join-cards"></div>
-        <div class="qq-card reveal" style="--d: .15s" hidden>
+        <div class="qq-card reveal" style="--d: .08s" hidden>
           <div class="qq-info">
             <span class="qq-label" data-cfg="join.qqLabel">QQ 群</span>
             <code class="qq-number" id="qq-number"></code>

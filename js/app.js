@@ -26,7 +26,7 @@ function showToast(msg) {
 
 /* ---------- 深浅色主题切换 ---------- */
 const THEME_KEY = "neko-theme";
-const THEME_COLORS = { dark: "#131618", light: "#f7f9fa" };
+const THEME_COLORS = { dark: "#11151c", light: "#f6f7f8" };
 let themeTimer = null;
 
 function syncThemeColor(theme) {
@@ -178,19 +178,6 @@ function applyConfig(cfg) {
       .split("{name}").join(cfg.studioName || "");
     $$('[data-cfg="copyright"]').forEach(el => (el.textContent = text));
   }
-
-  // 加入页：理由条目（朴素的标题 + 描述，icon 字段已不再使用）
-  const cards = getPath(cfg, "join.cards");
-  const joinGrid = $("#join-cards");
-  if (Array.isArray(cards) && joinGrid) {
-    joinGrid.innerHTML = cards.map((c, i) => `
-      <div class="col-md-4 reveal" style="--d: ${(i * 0.08).toFixed(2)}s">
-        <div class="join-card">
-          <h3>${esc(c.title)}</h3>
-          <p>${esc(c.text)}</p>
-        </div>
-      </div>`).join("");
-  }
   return nameReady;
 }
 
@@ -202,8 +189,11 @@ const navSections = navLinks.map(l => $(l.getAttribute("href")));
 
 function moveIndicator(link) {
   if (!link) return;
-  indicator.style.left = link.offsetLeft + "px";
-  indicator.style.width = link.offsetWidth + "px";
+  const style = getComputedStyle(link);
+  const pl = parseFloat(style.paddingLeft) || 0;
+  const pr = parseFloat(style.paddingRight) || 0;
+  indicator.style.left = (link.offsetLeft + pl) + "px";
+  indicator.style.width = Math.max(0, link.offsetWidth - pl - pr) + "px";
   indicator.style.opacity = "1";
 }
 
@@ -247,26 +237,24 @@ function initNav() {
   reposition();
 }
 
-/* ---------- 首页大字动画 & 顶栏延后染色 ----------
-   文字区随滚动缩小、上移、渐隐（CTA 不受影响）；
-   顶栏在即将碰到大标题时（间距 <= 56px）才染色并轻柔浮现顶栏字标。 */
+/* ---------- 首页大字轻视差 & 顶栏延后染色 ----------
+   文字区随滚动轻柔上移、微缩、渐隐（CTA 不受影响）；
+   顶栏在滚近正文区域或接近大标题时染色并浮现顶栏字标。 */
 function initParallax() {
   const heroInner = $(".hero-inner");
   const heroTitle = $(".hero-title");
-  const scrollHint = $(".scroll-hint");
   let ticking = false;
 
   function frame() {
     const y = window.scrollY;
+    const vh = window.innerHeight || 1;
     if (!reduceMotion) {
-      const vh = window.innerHeight || 1;
       const p = Math.min(Math.max(y / vh, 0), 1);
-      heroInner.style.transform = `translate3d(0, ${(-y * 0.42).toFixed(1)}px, 0) scale(${(1 - p * 0.42).toFixed(3)})`;
-      heroInner.style.opacity = Math.max(0, 1 - p * 1.05).toFixed(3);
-      if (scrollHint) scrollHint.style.opacity = Math.max(0, 1 - p * 2.5).toFixed(3);
+      heroInner.style.transform = `translate3d(0, ${(-y * 0.24).toFixed(1)}px, 0) scale(${(1 - p * 0.14).toFixed(3)})`;
+      heroInner.style.opacity = Math.max(0, 1 - p * 1.15).toFixed(3);
     }
     const titleTop = heroTitle.getBoundingClientRect().top;
-    topbar.classList.toggle("scrolled", y > 4 && titleTop <= topbar.offsetHeight + 56);
+    topbar.classList.toggle("scrolled", y > 4 && (titleTop <= topbar.offsetHeight + 56 || y >= vh * 0.42));
     updateActive();
     ticking = false;
   }
@@ -343,24 +331,22 @@ const ICONS = {
 
 const fmtNum = n => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n));
 
-function repoColClass(count) {
-  if (count <= 1) return "col-12 col-lg-8";
-  if (count === 2) return "col-md-6";
-  return "col-md-6 col-lg-4";
-}
-
-function repoCard(r, rawUrl, colClass) {
+function repoCard(r, rawUrl) {
   if (r.error) {
     const safeUrl = httpUrl(rawUrl);
     const repoSlug = safeUrl.match(/^https?:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)/i)?.[1]?.replace(/\.git$/i, "");
-    return `<div class="${colClass}"><div class="repo-card repo-error">
-      <strong>${repoSlug ? esc(repoSlug) : "加载失败"}</strong>
-      <p>${esc(r.error)}</p>
-      <div class="repo-error-actions">
-        <button class="btn-ghost btn-sm" type="button" data-retry>重试</button>
-        ${safeUrl ? `<a class="repo-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a>` : ""}
+    return `<div class="repo-card repo-error">
+      <div class="repo-main">
+        <strong>${repoSlug ? esc(repoSlug) : "加载失败"}</strong>
+        <p>${esc(r.error)}</p>
       </div>
-    </div></div>`;
+      <div class="repo-aside">
+        <div class="repo-error-actions">
+          <button class="btn-ghost btn-sm" type="button" data-retry>重试</button>
+          ${safeUrl ? `<a class="repo-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a>` : ""}
+        </div>
+      </div>
+    </div>`;
   }
   const topics = r.topics.map(t => `<li>#${esc(t)}</li>`).join("");
   const updated = r.updated_at
@@ -369,32 +355,40 @@ function repoCard(r, rawUrl, colClass) {
     r.language && `<span>${esc(r.language)}</span>`, updated,
     r.stale && "<span>上次缓存</span>"
   ].filter(Boolean).join("");
-  return `<div class="${colClass}">
-    <article class="repo-card">
+  return `<article class="repo-card">
+    <div class="repo-main">
       <h3 class="repo-head">${ICONS.book}<a class="repo-name" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
       <p class="repo-desc">${esc(r.desc)}</p>
       ${topics ? `<ul class="repo-topics" aria-label="仓库话题">${topics}</ul>` : ""}
+    </div>
+    <div class="repo-aside">
       ${meta ? `<div class="repo-meta">${meta}</div>` : ""}
       <div class="repo-foot">
         <span class="repo-stat">${ICONS.star}<span class="visually-hidden">Star </span>${fmtNum(r.stars)}</span>
         <span class="repo-stat">${ICONS.fork}<span class="visually-hidden">Fork </span>${fmtNum(r.forks)}</span>
         ${r.homepage ? `<a class="repo-link" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.name)} 项目主页">项目主页 ↗</a>` : ""}
       </div>
-    </article></div>`;
+    </div>
+  </article>`;
 }
 
 function errorCard(title, msg, retry) {
-  return `<div class="col-12"><div class="repo-card repo-error"><strong>${esc(title)}</strong><p>${esc(msg)}</p>${retry ? '<div class="repo-error-actions"><button class="btn-ghost btn-sm" type="button" data-retry>重试</button></div>' : ""}</div></div>`;
+  return `<div class="repo-card repo-error">
+    <div class="repo-main"><strong>${esc(title)}</strong><p>${esc(msg)}</p></div>
+    ${retry ? '<div class="repo-aside"><div class="repo-error-actions"><button class="btn-ghost btn-sm" type="button" data-retry>重试</button></div></div>' : ""}
+  </div>`;
 }
 
 function skeletons(n) {
-  const colClass = repoColClass(n);
-  return Array.from({ length: n }, () => `<div class="${colClass}"><div class="repo-card skeleton" aria-hidden="true">
-    <div class="sk sk-title"></div>
-    <div class="sk sk-line"></div>
-    <div class="sk sk-line short"></div>
-    <div class="sk sk-foot"></div>
-  </div></div>`).join("");
+  return Array.from({ length: n }, () => `<div class="repo-card skeleton" aria-hidden="true">
+    <div class="repo-main">
+      <div class="sk sk-title"></div>
+      <div class="sk sk-line"></div>
+    </div>
+    <div class="repo-aside">
+      <div class="sk sk-foot"></div>
+    </div>
+  </div>`).join("");
 }
 
 async function loadRepos() {
@@ -410,10 +404,9 @@ async function loadRepos() {
     grid.innerHTML = errorCard("暂无作品", "请在 data/repos.json 中添加 GitHub 仓库链接");
     return;
   }
-  const colClass = repoColClass(urls.length);
   grid.innerHTML = skeletons(urls.length);
   const results = await Promise.all(urls.map(fetchRepo));
-  grid.innerHTML = results.map((r, i) => repoCard(r, urls[i], colClass)).join("");
+  grid.innerHTML = results.map((r, i) => repoCard(r, urls[i])).join("");
 }
 
 function initRepos() {

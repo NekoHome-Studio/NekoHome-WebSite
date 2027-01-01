@@ -14,7 +14,7 @@
   "background": "assets/background.webp",
   "mask": {
     "hero": 0.35,
-    "panel": 0.94
+    "panel": 1
   },
   "scroll": {
     "lerp": 0.1,
@@ -37,25 +37,11 @@
   },
   "products": {
     "title": "开源项目",
-    "description": "公开维护中的项目，可在 GitHub 查看源码与更新，或直接访问项目主页。"
+    "description": "公开维护中的项目，可在 GitHub 查看源码与更新。"
   },
   "join": {
-    "title": "参与项目",
-    "description": "反馈、文档或代码，每一点参与都会让项目变得更好。",
-    "cards": [
-      {
-        "title": "问题反馈",
-        "text": "遇到异常或有功能建议，欢迎在对应仓库的 Issues 中说明情况。"
-      },
-      {
-        "title": "文档完善",
-        "text": "发现说明有遗漏或表述不清的地方，欢迎直接补充修订。"
-      },
-      {
-        "title": "代码贡献",
-        "text": "欢迎通过 Pull Request 提交修复或新功能，较大改动可先在 Issue 中沟通。"
-      }
-    ],
+    "title": "参与与交流",
+    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。",
     "qqLabel": "QQ 群",
     "copyButton": "复制群号",
     "joinButton": "加入 QQ 群"
