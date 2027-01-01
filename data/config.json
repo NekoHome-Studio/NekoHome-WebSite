@@ -14,7 +14,7 @@
   "background": "assets/background.webp",
   "mask": {
     "hero": 0.35,
-    "panel": 0.7
+    "panel": 0.94
   },
   "scroll": {
     "lerp": 0.1,

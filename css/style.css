@@ -1,6 +1,6 @@
 /* ============================================================
    NekoHome 工作室 · 全局样式
-   暖白 / 墨 · 炭灰双主题 · 克制的蓝色点缀 · 基于 Bootstrap 5.3 网格
+   天青瓷（瓷白 / 炭墨）双主题 · 浅葱青点缀 · 基于 Bootstrap 5.3 网格
    无玻璃拟态 / 无渐变文字，动效收敛；首页仅一层极淡静态网格
    平滑滚动由 Lenis 驱动（js 侧），此处仅保留原生降级方案
    ============================================================ */
@@ -21,10 +21,10 @@
   --bs-border-radius-lg: 1.1rem;
   --bs-border-radius-sm: .6rem;
 
-  /* 克制的晴空蓝点缀 */
-  --accent: #7cb0ea;
-  --accent-strong: #9cc6f4;
-  --accent-soft: rgba(124, 176, 234, .13);
+  /* 天青瓷 · 浅葱青点缀 */
+  --accent: #5bc9d4;
+  --accent-strong: #82dbe4;
+  --accent-soft: rgba(91, 201, 212, .14);
   --radius: 1rem;
   --radius-sm: .75rem;
   --topbar-h: 68px;
@@ -32,58 +32,58 @@
   --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
 
-  /* 深色主题（默认）：夜靛灰，与星空背景同气场 */
-  --bg-base: #111520;
-  --line: rgba(218, 228, 250, .11);
+  /* 深色主题（默认）：净炭墨高不透明底 + 天青瓷点缀 */
+  --bg-base: #131618;
+  --line: rgba(238, 243, 245, .12);
   /* 背景图与遮罩（路径 / 强度可在 config.json 覆盖，JS 注入对应变量） */
   --bg-image: url("../assets/background.webp");
-  --panel-color: 17, 21, 32;
-  --panel-op: .7;
+  --panel-color: 19, 22, 24;
+  --panel-op: .94;
   --panel: rgba(var(--panel-color), var(--panel-op));
-  --mask-color: 14, 18, 28;
+  --mask-color: 16, 19, 21;
   --mask-hero-op: .35;
-  --grid-line: rgba(235, 240, 252, .065); /* 首页淡网格线色（深底） */
-  --card: rgba(24, 30, 45, .86);
-  --card-hover: rgba(31, 39, 58, .94);
-  --text: #edf0f7;
-  --muted: rgba(237, 240, 247, .66);
-  --faint: rgba(237, 240, 247, .42);
-  --topbar-bg: rgba(15, 19, 30, .88);
-  --footer-bg: rgba(13, 17, 27, .94);
-  --toast-bg: #22293b;
-  --shadow: rgba(4, 7, 15, .45);
-  /* 主按钮文字色：深底上浅色蓝配深色墨字，保证对比度 */
-  --button-text: #0f1420;
-  --nav-pill-bg: rgba(255, 255, 255, .13);
-  --nav-pill-border: rgba(255, 255, 255, .18);
+  --grid-line: rgba(238, 243, 245, .06); /* 首页淡网格线色（深底） */
+  --card: #1b2024;
+  --card-hover: #22292e;
+  --text: #eef3f5;
+  --muted: rgba(238, 243, 245, .66);
+  --faint: rgba(238, 243, 245, .42);
+  --topbar-bg: rgba(19, 22, 24, .94);
+  --footer-bg: #0f1214;
+  --toast-bg: #1d2327;
+  --shadow: rgba(6, 10, 12, .46);
+  /* 主按钮文字色：深底上浅葱青配深墨字，保证对比度 */
+  --button-text: #0f171a;
+  --nav-pill-bg: rgba(238, 243, 245, .12);
+  --nav-pill-border: rgba(238, 243, 245, .18);
 }
 
 [data-bs-theme="light"] {
-  /* 浅色主题：温润纸白 + 深靛墨字 */
-  --accent: #2c6ec2;
-  --accent-strong: #2159a3;
-  --accent-soft: rgba(44, 110, 194, .09);
-  --bg-base: #faf8f4;
-  --line: rgba(26, 34, 54, .11);
-  --panel-color: 250, 248, 244;
-  --panel-op: .7;
+  /* 浅色主题：清爽瓷白高不透明底 + 深青墨字 */
+  --accent: #0d7d8c;
+  --accent-strong: #085f6b;
+  --accent-soft: rgba(13, 125, 140, .1);
+  --bg-base: #f7f9fa;
+  --line: rgba(22, 32, 38, .11);
+  --panel-color: 247, 249, 250;
+  --panel-op: .94;
   --panel: rgba(var(--panel-color), var(--panel-op));
-  --mask-color: 250, 248, 244;
+  --mask-color: 247, 249, 250;
   --mask-hero-op: .35;
-  --grid-line: rgba(30, 35, 48, .07); /* 首页淡网格线色（浅底） */
-  --card: rgba(255, 255, 255, .92);
-  --card-hover: #ffffff;
-  --text: #1e2330;
-  --muted: rgba(30, 35, 48, .66);
-  --faint: rgba(30, 35, 48, .44);
-  --topbar-bg: rgba(250, 248, 244, .9);
-  --footer-bg: rgba(240, 236, 227, .94);
-  --toast-bg: #22293b;
-  --shadow: rgba(24, 32, 52, .14);
-  /* 浅底上深蓝配白字 */
+  --grid-line: rgba(22, 32, 38, .065); /* 首页淡网格线色（浅底） */
+  --card: #ffffff;
+  --card-hover: #f3f7f9;
+  --text: #162026;
+  --muted: rgba(22, 32, 38, .66);
+  --faint: rgba(22, 32, 38, .44);
+  --topbar-bg: rgba(247, 249, 250, .94);
+  --footer-bg: #e7eef1;
+  --toast-bg: #1d2327;
+  --shadow: rgba(22, 32, 38, .13);
+  /* 浅底上深天青配白字 */
   --button-text: #ffffff;
-  --nav-pill-bg: rgba(250, 248, 244, .7);
-  --nav-pill-border: rgba(30, 35, 48, .14);
+  --nav-pill-bg: rgba(247, 249, 250, .74);
+  --nav-pill-border: rgba(22, 32, 38, .14);
 }
 
 /* ---------- 基础 ---------- */
@@ -128,7 +128,7 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 button { font-family: inherit; }
-::selection { background: rgba(127, 168, 217, .35); }
+::selection { background: rgba(91, 201, 212, .28); }
 a, button { -webkit-tap-highlight-color: transparent; }
 
 /* 键盘导航焦点环（仅 :focus-visible，鼠标点击不出现） */
@@ -382,7 +382,7 @@ a:focus-visible, button:focus-visible {
 }
 @keyframes hintDrop { 0% { top: -40%; } 60%, 100% { top: 110%; } }
 
-/* ---------- 通用页面（第 2/3/4 页，遮住底部背景；高度由内容决定） ---------- */
+/* ---------- 通用页面（第 2/3/4 页，高不透明底遮住背景；高度由内容决定） ---------- */
 .panel {
   position: relative;
   z-index: 1;
@@ -652,7 +652,7 @@ a:focus-visible, button:focus-visible {
   text-align: center;
   transform: translate(-50%, 16px);
   background: var(--toast-bg);
-  color: #ebe9e4;
+  color: #eef3f5;
   padding: 11px 22px;
   border-radius: 999px;
   font-size: 14px;

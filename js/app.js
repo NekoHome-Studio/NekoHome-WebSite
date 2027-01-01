@@ -26,7 +26,7 @@ function showToast(msg) {
 
 /* ---------- 深浅色主题切换 ---------- */
 const THEME_KEY = "neko-theme";
-const THEME_COLORS = { dark: "#111520", light: "#faf8f4" };
+const THEME_COLORS = { dark: "#131618", light: "#f7f9fa" };
 let themeTimer = null;
 
 function syncThemeColor(theme) {
