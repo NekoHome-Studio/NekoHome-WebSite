@@ -11,7 +11,3 @@ Desktop.ini
 # 日志与临时文件
 *.log
 *.tmp
-
-# 站点配置（本地私有，部署时自行提供）
-data/config.json
-data/repos.json
