@@ -45,17 +45,14 @@ npx serve .
 
 | 字段 | 说明 |
 | --- | --- |
-| `studioName` / `slogan` / `heroTags` | 工作室名称、标语、首屏眉标 |
-| `brandName` / `footerName` | 顶栏与页脚名称（支持文字、位图或内联 SVG，详见下方说明） |
-| `hero.titleMinPx` / `titleVw` / `titleMaxPx` | 首屏主标题 `clamp()` 三段字号参数 |
-| `copyright` | 页脚版权模板，自动替换 `{year}` 与 `{name}` |
-| `icp` | 备案号，留空自动隐藏 |
-| `about.title` / `paragraphs` / `tags` | 关于区标题、正文段落数组、轻量标签数组 |
+| `studioName` / `brandName` / `footerName` | 工作室名，以及顶栏与页脚名称（支持文字、位图或内联 SVG，详见下方说明） |
+| `heroTags` / `slogan` / `hero` | 首屏眉标、标语，以及主标题 `clamp()` 三段字号（`titleMinPx` / `titleVw` / `titleMaxPx`） |
+| `about` / `aboutImage` | 关于区标题、正文段落数组、轻量标签数组，以及 3:2 形象图路径 |
 | `products.title` / `description` | 开源项目区标题与简介 |
 | `join.title` / `description` | 参与与交流区标题与简介 |
 | `contacts[]` | 通用联系与社区渠道列表（详见下方示例），为空时自动隐藏 |
-| `background` / `aboutImage` | 首屏背景图与关于区形象图路径 |
-| `mask.hero` / `mask.panel` | 首屏遮罩强度（`0–1`，默认 `0.35`）与正文底板不透明度（`0–1`，默认 `1`） |
+| `copyright` / `icp` | 页脚版权模板（自动替换 `{year}` 与 `{name}`）与备案号（留空自动隐藏） |
+| `background` / `mask` | 首屏固定背景图路径，以及首屏遮罩强度（`mask.hero`，默认 `0.35`）与正文底板不透明度（`mask.panel`，默认 `1`） |
 | `scroll.lerp` / `wheelMultiplier` / `anchorDuration` | Lenis 惯性系数、滚轮倍率与锚点滚动时长（秒） |
 
 ### 品牌名称写法（`brandName` / `footerName`）

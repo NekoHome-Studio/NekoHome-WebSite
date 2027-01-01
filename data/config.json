@@ -2,24 +2,33 @@
   "studioName": "NekoHome",
   "brandName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 136, "height": 28 },
   "footerName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 184, "height": 38 },
-  "slogan": "从一个念头开始",
+
   "heroTags": "独立开源工作室",
+  "slogan": "从一个念头开始",
   "hero": {
     "titleMinPx": 44,
     "titleVw": 10,
     "titleMaxPx": 100
   },
-  "copyright": "© 2026 - {year} {name} · 保留所有权利",
-  "aboutImage": "assets/about.webp",
-  "background": "assets/background.webp",
-  "mask": {
-    "hero": 0.35,
-    "panel": 1
+
+  "about": {
+    "title": "关于我们",
+    "paragraphs": [
+      "NekoHome 是一个独立开源工作室。我们留意日常使用中的细节，把想法做成干净、顺手的 Web 应用与工具。",
+      "项目源码与每次更新都公开在 GitHub 上。欢迎浏览和试用，也可以随时提出想法，和我们一起持续打磨。"
+    ],
+    "tags": ["开源开发", "Web 应用", "界面设计"]
   },
-  "scroll": {
-    "lerp": 0.1,
-    "wheelMultiplier": 1,
-    "anchorDuration": 1.15
+  "aboutImage": "assets/about.webp",
+
+  "products": {
+    "title": "开源项目",
+    "description": "公开维护中的项目，可在 GitHub 查看源码与更新。"
+  },
+
+  "join": {
+    "title": "参与与交流",
+    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。"
   },
   "contacts": [
     {
@@ -36,21 +45,18 @@
       "action": "加入群聊"
     }
   ],
+
+  "copyright": "© 2026 - {year} {name} · 保留所有权利",
   "icp": "赣ICP备2026021245号-1",
-  "about": {
-    "title": "关于我们",
-    "paragraphs": [
-      "NekoHome 是一个独立开源工作室。我们留意日常使用中的细节，把想法做成干净、顺手的 Web 应用与工具。",
-      "项目源码与每次更新都公开在 GitHub 上。欢迎浏览和试用，也可以随时提出想法，和我们一起持续打磨。"
-    ],
-    "tags": ["开源开发", "Web 应用", "界面设计"]
+
+  "background": "assets/background.webp",
+  "mask": {
+    "hero": 0.35,
+    "panel": 1
   },
-  "products": {
-    "title": "开源项目",
-    "description": "公开维护中的项目，可在 GitHub 查看源码与更新。"
-  },
-  "join": {
-    "title": "参与与交流",
-    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。"
+  "scroll": {
+    "lerp": 0.1,
+    "wheelMultiplier": 1,
+    "anchorDuration": 1.15
   }
 }
