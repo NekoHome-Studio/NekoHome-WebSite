@@ -314,7 +314,11 @@ function initSmoothScroll(cfg) {
       const el = $(hash);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el, { duration: sc.anchorDuration, easing: t => 1 - Math.pow(1 - t, 4) });
+      lenis.scrollTo(el, {
+        offset: el.id === "home" ? 0 : -topbar.offsetHeight,
+        duration: sc.anchorDuration,
+        easing: t => 1 - Math.pow(1 - t, 4)
+      });
     });
   });
 }
@@ -339,9 +343,24 @@ const ICONS = {
 
 const fmtNum = n => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n));
 
-function repoCard(r) {
+function repoColClass(count) {
+  if (count <= 1) return "col-12 col-lg-8";
+  if (count === 2) return "col-md-6";
+  return "col-md-6 col-lg-4";
+}
+
+function repoCard(r, rawUrl, colClass) {
   if (r.error) {
-    return `<div class="col-md-6 col-lg-4"><div class="repo-card repo-error"><strong>加载失败</strong><p>${esc(r.error)}</p></div></div>`;
+    const safeUrl = httpUrl(rawUrl);
+    const repoSlug = safeUrl.match(/^https?:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)/i)?.[1]?.replace(/\.git$/i, "");
+    return `<div class="${colClass}"><div class="repo-card repo-error">
+      <strong>${repoSlug ? esc(repoSlug) : "加载失败"}</strong>
+      <p>${esc(r.error)}</p>
+      <div class="repo-error-actions">
+        <button class="btn-ghost btn-sm" type="button" data-retry>重试</button>
+        ${safeUrl ? `<a class="repo-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a>` : ""}
+      </div>
+    </div></div>`;
   }
   const topics = r.topics.map(t => `<li>#${esc(t)}</li>`).join("");
   const updated = r.updated_at
@@ -350,7 +369,7 @@ function repoCard(r) {
     r.language && `<span>${esc(r.language)}</span>`, updated,
     r.stale && "<span>上次缓存</span>"
   ].filter(Boolean).join("");
-  return `<div class="col-md-6 col-lg-4">
+  return `<div class="${colClass}">
     <article class="repo-card">
       <h3 class="repo-head">${ICONS.book}<a class="repo-name" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
       <p class="repo-desc">${esc(r.desc)}</p>
@@ -365,11 +384,12 @@ function repoCard(r) {
 }
 
 function errorCard(title, msg, retry) {
-  return `<div class="col-12"><div class="repo-card repo-error"><strong>${esc(title)}</strong><p>${esc(msg)}</p>${retry ? '<button class="btn-ghost btn-sm" type="button" data-retry>重试</button>' : ""}</div></div>`;
+  return `<div class="col-12"><div class="repo-card repo-error"><strong>${esc(title)}</strong><p>${esc(msg)}</p>${retry ? '<div class="repo-error-actions"><button class="btn-ghost btn-sm" type="button" data-retry>重试</button></div>' : ""}</div></div>`;
 }
 
 function skeletons(n) {
-  return Array.from({ length: n }, () => `<div class="col-md-6 col-lg-4"><div class="repo-card skeleton" aria-hidden="true">
+  const colClass = repoColClass(n);
+  return Array.from({ length: n }, () => `<div class="${colClass}"><div class="repo-card skeleton" aria-hidden="true">
     <div class="sk sk-title"></div>
     <div class="sk sk-line"></div>
     <div class="sk sk-line short"></div>
@@ -390,9 +410,10 @@ async function loadRepos() {
     grid.innerHTML = errorCard("暂无作品", "请在 data/repos.json 中添加 GitHub 仓库链接");
     return;
   }
+  const colClass = repoColClass(urls.length);
   grid.innerHTML = skeletons(urls.length);
   const results = await Promise.all(urls.map(fetchRepo));
-  grid.innerHTML = results.map(repoCard).join("");
+  grid.innerHTML = results.map((r, i) => repoCard(r, urls[i], colClass)).join("");
 }
 
 function initRepos() {
