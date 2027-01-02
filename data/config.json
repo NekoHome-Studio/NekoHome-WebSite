@@ -3,7 +3,7 @@
   "brandName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 136, "height": 28 },
   "footerName": { "image": "assets/logo-title.svg", "alt": "NekoHome", "width": 184, "height": 38 },
 
-  "heroTags": "独立开源工作室",
+  "heroTags": "独立工作室",
   "slogan": "从一个念头开始",
   "hero": {
     "titleMinPx": 44,
@@ -14,10 +14,10 @@
   "about": {
     "title": "关于我们",
     "paragraphs": [
-      "NekoHome 是一个独立开源工作室。我们留意日常使用中的细节，把想法做成干净、顺手的 Web 应用与工具。",
-      "项目源码与每次更新都公开在 GitHub 上。欢迎浏览和试用，也可以随时提出想法，和我们一起持续打磨。"
+      "NekoHome 是一个小工作室（？。我们留意日常使用中的细节，把想法做成顺手的应用喵",
+      "项目源码与每次更新都公开在 GitHub 上。来试试，也可以来和我们一起打磨~"
     ],
-    "tags": ["开源开发", "Web 应用", "界面设计"]
+    "tags": ["开源", "应用", "日常"]
   },
   "aboutImage": "assets/about.webp",
 
@@ -28,12 +28,12 @@
 
   "join": {
     "title": "参与与交流",
-    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。"
+    "description": "反馈、文档或代码，欢迎在 GitHub 提建议，也可以来群里灌水哦"
   },
   "contacts": [
     {
       "label": "GitHub",
-      "value": "NekoHome-Studio",
+      "value": "NekoHome Studio",
       "url": "https://github.com/NekoHome-Studio",
       "action": "访问主页"
     },

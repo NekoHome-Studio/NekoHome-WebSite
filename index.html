@@ -4,13 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NekoHome · 从一个念头开始</title>
-  <meta name="description" content="NekoHome 独立开源工作室。查看我们公开维护的 Web 应用与工具，或参与问题反馈、文档完善与代码贡献。" />
+  <meta name="description" content="NekoHome 工作室。来看看我们的项目喵。加入我们喵。" />
   <meta name="author" content="NekoHome" />
   <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="./" />
-  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://nekohome.cc" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="NekoHome" />
+  <meta property="og:title" content="NekoHome · 从一个念头开始" />
+  <meta property="og:description" content="NekoHome 工作室。来看看我们的项目喵。加入我们喵。" />
+  <meta property="og:image" content="https://nekohome.cc/assets/wordmarks/org-avatar-dark.png" />
+  <meta property="og:url" content="https://nekohome.cc" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NekoHome · 从一个念头开始" />
-  <meta name="twitter:description" content="NekoHome 独立开源工作室，公开维护中的 Web 应用与日常工具。" />
+  <meta name="twitter:description" content="NekoHome 工作室。来看看我们的项目喵。加入我们喵。" />
+  <meta name="twitter:image" content="https://nekohome.cc/assets/background.webp" />
+
   <meta name="theme-color" content="#11151c" />
   <!-- 尽早设置主题；禁用本地存储时仍可跟随系统 -->
   <script>
@@ -65,7 +78,7 @@
       <div class="hero-container container-xl">
         <div class="hero-stage">
           <div class="hero-inner">
-            <p class="hero-eyebrow" data-cfg="heroTags">独立开源工作室</p>
+            <p class="hero-eyebrow" data-cfg="heroTags">独立工作室</p>
             <h1 class="hero-title" id="home-title" data-cfg="studioName" data-hero-name="brandName">NekoHome</h1>
             <p class="hero-slogan" data-cfg="slogan">从一个念头开始</p>
           </div>
@@ -85,9 +98,14 @@
             <article>
               <h2 class="panel-title" id="about-title" data-cfg="about.title">关于我们</h2>
               <div class="about-text" data-cfg-list="about.paragraphs">
-                <p>NekoHome 是一个独立开源工作室。我们留意日常使用中的细节，把想法做成干净、顺手的 Web 应用与工具。</p>
+                <p>NekoHome 是一个小工作室（？。我们留意日常使用中的细节，把想法做成顺手的应用喵</p>
+                <p>项目源码与每次更新都公开在 GitHub 上。来试试，也可以来和我们一起打磨~</p>
               </div>
-              <ul class="about-tags" data-cfg-tags="about.tags"></ul>
+              <ul class="about-tags" data-cfg-tags="about.tags">
+                <li>开源</li>
+                <li>应用</li>
+                <li>日常</li>
+              </ul>
             </article>
           </div>
           <div class="col-lg-6 reveal" style="--d: .12s">
@@ -113,16 +131,26 @@
       <div class="panel-inner container-xl">
         <div class="section-heading reveal">
           <h2 class="panel-title" id="join-title" data-cfg="join.title">参与与交流</h2>
-          <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，欢迎在 GitHub 提建议，也可以直接来群里聊聊。</p>
+          <p class="panel-sub" data-cfg="join.description">反馈、文档或代码，欢迎在 GitHub 提建议，也可以来群里灌水哦</p>
         </div>
         <ul class="contact-list reveal" id="contact-list" style="--d: .08s" aria-label="参与与联系方式">
           <li class="contact-item">
             <div class="contact-main">
               <span class="contact-label">GitHub</span>
-              <span class="contact-value">NekoHome-Studio</span>
+              <span class="contact-value">NekoHome Studio</span>
             </div>
             <div class="contact-actions">
               <a class="btn-ghost btn-sm" href="https://github.com/NekoHome-Studio" target="_blank" rel="noopener noreferrer">访问主页 ↗</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-main">
+              <span class="contact-label">QQ 群</span>
+              <span class="contact-value">1061239204</span>
+            </div>
+            <div class="contact-actions">
+              <button class="btn-ghost btn-sm" type="button" data-copy="1061239204" data-copy-name="QQ 群">复制</button>
+              <a class="btn-ghost btn-sm" href="https://qm.qq.com/q/V5EGhg15S0" target="_blank" rel="noopener noreferrer">加入群聊 ↗</a>
             </div>
           </li>
         </ul>
@@ -142,8 +170,8 @@
         <a href="#join">加入</a>
       </nav>
       <div class="footer-icp">
-        <span data-cfg="copyright">© 2026 NekoHome · 保留所有权利</span>
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" id="icp-link" hidden></a>
+        <span data-cfg="copyright">© 2026-2027 NekoHome · 保留所有权利</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" id="icp-link">赣ICP备2026021245号-1</a>
       </div>
     </div>
   </footer>

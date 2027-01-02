@@ -29,6 +29,13 @@ npx serve .
 
 > 注意：静态站点中的所有 JSON 文件均对访客公开，请勿写入任何令牌或敏感信息。
 
+修改 `data/config.json` 后，可运行同步脚本将最新文案、联系方式与备案号写入 `index.html` 的静态默认值（利于 SEO 与首屏无 JS 兜底）：
+
+```bash
+node scripts/sync-html.cjs          # 同步并写回 index.html
+node scripts/sync-html.cjs --check  # 仅校验是否已同步
+```
+
 ### 核心资源
 
 | 路径 | 用途 |
@@ -121,7 +128,9 @@ npx serve .
 │   ├── bootstrap/               # Bootstrap 5.3.3 CSS 本地副本（仅用网格与少量工具类）
 │   └── lenis/                   # Lenis 平滑滚动本地副本
 ├── tests/                       # Node 原生单元测试
-├── scripts/check-browser.cjs    # 可选的本地浏览器端到端自测脚本
+├── scripts/
+│   ├── sync-html.cjs            # 将 data/config.json 同步至 index.html 默认值
+│   └── check-browser.cjs        # 可选的本地浏览器端到端自测脚本
 └── LICENSE                      # MIT 许可证
 ```
 
